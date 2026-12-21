@@ -60,3 +60,22 @@
     background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
   }
 }
+
+/* Gradien halaman register mengikuti desain Stitch (mobile dulu, desktop >= 1024px). */
+.register-canvas-gradient {
+  background: linear-gradient(180deg, #fff6f5 0%, #ffffff 35%, #ffffff 100%);
+}
+
+.register-hero-gradient {
+  background: linear-gradient(135deg, #93000b 0%, #b70011 50%, #dc2626 100%);
+}
+
+@media (min-width: 1024px) {
+  .register-canvas-gradient {
+    background: linear-gradient(180deg, #fff5f5 0%, #ffffff 48%, #fff5f5 100%);
+  }
+
+  .register-hero-gradient {
+    background: linear-gradient(145deg, #991b1b 0%, #dc2626 65%, #b70011 100%);
+  }
+}

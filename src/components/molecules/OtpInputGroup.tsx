@@ -8,14 +8,23 @@ type OtpInputGroupProps = {
   length?: number
   disabled?: boolean
   invalid?: boolean
+  variant?: 'default' | 'register'
 }
 
 /** Spasi dipakai sebagai penanda slot kosong agar posisi digit tidak bergeser. */
 const EMPTY = ' '
 
-export function OtpInputGroup({ value, onChange, length = 6, disabled = false, invalid = false }: OtpInputGroupProps) {
+export function OtpInputGroup({
+  value,
+  onChange,
+  length = 6,
+  disabled = false,
+  invalid = false,
+  variant = 'default',
+}: OtpInputGroupProps) {
   const { t } = useTranslation()
   const refs = useRef<Array<HTMLInputElement | null>>([])
+  const isRegister = variant === 'register'
   const digits = Array.from({ length }, (_, i) => {
     const char = value[i]
     return char && char !== EMPTY ? char : ''
@@ -67,7 +76,11 @@ export function OtpInputGroup({ value, onChange, length = 6, disabled = false, i
   }
 
   return (
-    <div className="flex gap-2" role="group" aria-label={t('otp.groupLabel', { length })}>
+    <div
+      className={isRegister ? 'grid grid-cols-6 gap-2 sm:gap-3 lg:flex lg:justify-center lg:gap-3 xl:gap-4' : 'flex gap-2'}
+      role="group"
+      aria-label={t('otp.groupLabel', { length })}
+    >
       {digits.map((digit, index) => (
         <input
           key={index}
@@ -86,10 +99,17 @@ export function OtpInputGroup({ value, onChange, length = 6, disabled = false, i
           aria-label={t('otp.digitLabel', { index: index + 1 })}
           aria-invalid={invalid || undefined}
           disabled={disabled}
-          className={cn(
-            'h-13 w-11 rounded-xl border text-center font-mono text-xl font-bold text-slate-900 transition focus:ring-2 focus:ring-sky-600/20 focus:outline-none disabled:bg-slate-100',
-            invalid ? 'border-rose-500' : 'border-slate-300 focus:border-sky-600',
-          )}
+          className={
+            isRegister
+              ? cn(
+                  'h-12 w-full min-w-0 rounded-full border bg-white text-center text-base leading-6 font-semibold text-[#141b2b] tabular-nums transition-colors focus:border-[#b70011] focus:ring-2 focus:ring-[#b70011]/15 focus:outline-none disabled:cursor-not-allowed lg:h-12 lg:w-12 lg:rounded-[16px] xl:h-14 xl:w-14 xl:text-[20px] xl:leading-7',
+                  invalid ? 'border-[#ba1a1a]' : 'border-[#E6BDB8]',
+                )
+              : cn(
+                  'h-13 w-11 rounded-xl border text-center font-mono text-xl font-bold text-slate-900 transition focus:ring-2 focus:ring-sky-600/20 focus:outline-none disabled:bg-slate-100',
+                  invalid ? 'border-rose-500' : 'border-slate-300 focus:border-sky-600',
+                )
+          }
         />
       ))}
     </div>

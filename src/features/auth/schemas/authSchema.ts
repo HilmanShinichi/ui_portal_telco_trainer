@@ -3,21 +3,16 @@ import { z } from 'zod'
 // Pesan error berupa key i18n; diterjemahkan di FormField mengikuti bahasa aktif.
 const msisdnSchema = z.string().regex(/^08\d{8,12}$/, 'validation.msisdn')
 
-export const registerSchema = z
-  .object({
-    msisdn: msisdnSchema,
-    password: z
-      .string()
-      .min(8, 'validation.passwordMin')
-      .regex(/[A-Z]/, 'validation.passwordUpper')
-      .regex(/[0-9]/, 'validation.passwordDigit')
-      .regex(/[^A-Za-z0-9]/, 'validation.passwordSymbol'),
-    confirmPassword: z.string().min(1, 'validation.confirmRequired'),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: 'validation.confirmMismatch',
-    path: ['confirmPassword'],
-  })
+export const registerSchema = z.object({
+  msisdn: msisdnSchema,
+  password: z
+    .string()
+    .min(8, 'validation.passwordMin')
+    .regex(/[A-Z]/, 'validation.passwordUpper')
+    .regex(/[0-9]/, 'validation.passwordDigit')
+    .regex(/[^A-Za-z0-9]/, 'validation.passwordSymbol'),
+  terms: z.boolean().refine((value) => value, { message: 'validation.termsRequired' }),
+})
 
 export const loginSchema = z.object({
   msisdn: msisdnSchema,

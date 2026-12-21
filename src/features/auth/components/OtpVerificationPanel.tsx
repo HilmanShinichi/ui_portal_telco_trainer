@@ -3,8 +3,7 @@ import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Trans, useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { Button } from '@/components/atoms/Button'
-import { FormField } from '@/components/molecules/FormField'
+import { Spinner } from '@/components/atoms/Spinner'
 import { OtpInputGroup } from '@/components/molecules/OtpInputGroup'
 import { ROUTES } from '@/constants/routes'
 import { getApiErrorMessage } from '@/utils/apiError'
@@ -13,15 +12,22 @@ import { useRequestOtpMutation, useVerifyOtpMutation } from '../api/authApi'
 import { otpSchema, type OtpFormValues } from '../schemas/authSchema'
 
 type OtpVerificationPanelProps = {
-  msisdn: string
-  onBack: () => void
+  msisdn: string | null
+  active: boolean
 }
 
-export function OtpVerificationPanel({ msisdn, onBack }: OtpVerificationPanelProps) {
+function formatCountdown(totalSeconds: number): string {
+  const minutes = Math.floor(totalSeconds / 60)
+  const seconds = totalSeconds % 60
+  return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
+}
+
+export function OtpVerificationPanel({ msisdn, active }: OtpVerificationPanelProps) {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const [verifyOtp, { isLoading, error }] = useVerifyOtpMutation()
-  const [requestOtp, { isLoading: isResending, isSuccess: isResent }] = useRequestOtpMutation()
+  const [requestOtp, { isLoading: isResending, isSuccess: isResent, error: resendError }] =
+    useRequestOtpMutation()
   const [seconds, setSeconds] = useState(60)
 
   const {
@@ -34,11 +40,13 @@ export function OtpVerificationPanel({ msisdn, onBack }: OtpVerificationPanelPro
   })
 
   useEffect(() => {
+    if (!active) return
     const timer = window.setInterval(() => setSeconds((value) => (value > 0 ? value - 1 : 0)), 1000)
     return () => window.clearInterval(timer)
-  }, [])
+  }, [active])
 
   const onSubmit = handleSubmit(async (values) => {
+    if (!msisdn) return
     try {
       await verifyOtp({ msisdn, otp: values.otp }).unwrap()
       navigate(ROUTES.login, { state: { messageKey: 'auth.verifySuccessRedirect' } })
@@ -48,71 +56,104 @@ export function OtpVerificationPanel({ msisdn, onBack }: OtpVerificationPanelPro
   })
 
   const handleResend = async () => {
+    if (!msisdn) return
     try {
       await requestOtp({ msisdn }).unwrap()
       setSeconds(60)
     } catch {
-      // Pesan error resend diabaikan; pengguna tetap bisa mencoba lagi.
+      // Error resend ditampilkan lewat state mutation.
     }
   }
 
-  return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h1 className="text-xl font-extrabold tracking-tight text-slate-900">{t('auth.otpPanel.title')}</h1>
-      <p className="mt-1 text-sm text-slate-600">
-        <Trans
-          i18nKey="auth.otpPanel.sentTo"
-          values={{ msisdn: formatMsisdn(msisdn) }}
-          components={{ strong: <strong className="font-mono" /> }}
-        />
-      </p>
+  const countdown = formatCountdown(seconds)
 
-      <form className="mt-5 space-y-4" onSubmit={onSubmit} noValidate>
-        <FormField
-          id="otp-code"
-          label={t('auth.otpPanel.otpLabel')}
-          error={errors.otp?.message}
-          hint={t('auth.otpPanel.otpHint')}
-        >
-          <Controller
-            control={control}
-            name="otp"
-            render={({ field }) => (
-              <OtpInputGroup value={field.value} onChange={field.onChange} invalid={Boolean(errors.otp)} disabled={isLoading} />
-            )}
+  return (
+    <section aria-labelledby="otp-verification-title">
+      <h2
+        id="otp-verification-title"
+        className="text-[20px] leading-7 font-semibold tracking-[-0.005em] text-[#141b2b] lg:text-[24px] lg:leading-8 lg:tracking-[-0.01em]"
+      >
+        {t('auth.otpPanel.title')}
+      </h2>
+
+      {active && msisdn ? (
+        <p className="mt-2 text-sm leading-5 text-[#5c403c] lg:hidden">
+          <Trans
+            i18nKey="auth.otpPanel.sentTo"
+            values={{ msisdn: formatMsisdn(msisdn) }}
+            components={{ strong: <strong className="font-semibold text-[#141b2b]" /> }}
           />
-        </FormField>
+        </p>
+      ) : (
+        <p className="mt-2 text-sm leading-5 text-[#5c403c] lg:hidden">{t('auth.otpPanel.inactiveHint')}</p>
+      )}
+
+      <form className="mt-6 lg:mt-4" onSubmit={onSubmit} noValidate>
+        <Controller
+          control={control}
+          name="otp"
+          render={({ field }) => (
+            <OtpInputGroup
+              value={field.value}
+              onChange={field.onChange}
+              variant="register"
+              disabled={!active || isLoading}
+              invalid={Boolean(errors.otp)}
+            />
+          )}
+        />
+        {errors.otp && (
+          <p role="alert" className="mt-2 text-xs leading-4 font-medium text-[#ba1a1a]">
+            {t(errors.otp.message ?? 'validation.otpSixDigits')}
+          </p>
+        )}
+
+        <div className="mt-4 space-y-1 lg:mt-2 lg:space-y-0.5">
+          {active ? (
+            seconds > 0 ? (
+              <p className="text-sm leading-5 text-[#5c403c] tabular-nums">
+                {t('auth.otpPanel.resendIn', { time: countdown })}
+              </p>
+            ) : (
+              <button
+                type="button"
+                onClick={() => void handleResend()}
+                disabled={isResending}
+                className="inline-flex items-center gap-2 text-sm leading-5 font-medium text-[#b70011] hover:underline disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {isResending && <Spinner className="size-4" />}
+                {isResending ? t('auth.otpPanel.resending') : t('auth.otpPanel.resend')}
+              </button>
+            )
+          ) : null}
+          <p className="text-xs leading-[18px] text-[#5c403c]">{t('auth.otpPanel.notStored')}</p>
+        </div>
 
         {error && (
-          <p role="alert" className="rounded-xl bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700">
+          <p role="alert" className="mt-4 rounded-2xl bg-[#FFDAD6]/60 px-4 py-3 text-left text-sm leading-5 font-medium text-[#93000a]">
             {getApiErrorMessage(error)}
           </p>
         )}
+        {resendError && (
+          <p role="alert" className="mt-4 rounded-2xl bg-[#FFDAD6]/60 px-4 py-3 text-left text-sm leading-5 font-medium text-[#93000a]">
+            {getApiErrorMessage(resendError)}
+          </p>
+        )}
         {isResent && (
-          <p role="status" className="rounded-xl bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700">
+          <p role="status" className="mt-4 rounded-2xl bg-[#9CF2E8]/40 px-4 py-3 text-left text-sm leading-5 font-medium text-[#00504A]">
             {t('auth.otpPanel.resent')}
           </p>
         )}
 
-        <Button type="submit" loading={isLoading} className="w-full" size="lg">
+        <button
+          type="submit"
+          disabled={!active || isLoading}
+          className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#b70011] text-sm leading-5 font-medium text-white transition-colors hover:bg-[#dc2626] disabled:cursor-not-allowed disabled:opacity-60 lg:mt-3 lg:h-11"
+        >
+          {isLoading && <Spinner className="size-4" />}
           {t('auth.otpPanel.verifyButton')}
-        </Button>
-
-        <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-          <button type="button" onClick={onBack} className="font-semibold text-slate-600 hover:text-slate-900">
-            {t('auth.otpPanel.changeNumber')}
-          </button>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={handleResend}
-            loading={isResending}
-            disabled={seconds > 0}
-          >
-            {seconds > 0 ? t('auth.otpPanel.resendIn', { seconds }) : t('auth.otpPanel.resend')}
-          </Button>
-        </div>
+        </button>
       </form>
-    </div>
+    </section>
   )
 }

@@ -33,9 +33,9 @@ export function AppRouter() {
     <Suspense fallback={<RouteFallback />}>
       <Routes>
         <Route path={ROUTES.landing} element={<LandingPage />} />
+        <Route path={ROUTES.register} element={<RegisterPage />} />
 
         <Route element={<AuthLayout />}>
-          <Route path={ROUTES.register} element={<RegisterPage />} />
           <Route path={ROUTES.login} element={<LoginPage />} />
         </Route>
 
