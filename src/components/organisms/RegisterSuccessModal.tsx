@@ -2,18 +2,13 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/utils/cn'
+import { maskMsisdn } from '@/utils/format'
 
 type RegisterSuccessModalProps = {
   open: boolean
   msisdn: string
   onClose: () => void
   onContinue: () => void
-}
-
-function maskMsisdn(msisdn: string): string {
-  const digits = msisdn.replace(/\D/g, '')
-  if (digits.length < 8) return msisdn
-  return `${digits.slice(0, 4)}••••${digits.slice(-4)}`
 }
 
 function CheckGlyph({ className }: { className?: string }) {

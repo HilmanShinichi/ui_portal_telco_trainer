@@ -30,3 +30,10 @@ export function formatMsisdn(msisdn: string): string {
   if (digits.length < 10) return msisdn
   return `${digits.slice(0, 4)}-${digits.slice(4, 8)}-${digits.slice(8)}`
 }
+
+/** 081234567890 -> 0812••••7890 */
+export function maskMsisdn(msisdn: string): string {
+  const digits = msisdn.replace(/\D/g, '')
+  if (digits.length < 8) return msisdn
+  return `${digits.slice(0, 4)}••••${digits.slice(-4)}`
+}

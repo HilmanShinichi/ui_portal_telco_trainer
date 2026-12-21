@@ -144,6 +144,17 @@ export const en = {
       continueLogin: 'Continue to Sign In',
       later: 'Maybe Later',
     },
+    verifyFailed: {
+      status: 'Verification failed',
+      title: 'Incorrect or expired OTP code',
+      close: 'Close',
+      description:
+        'The OTP code you entered is incorrect or has expired. Please check the code sent to your number again.',
+      numberLabel: 'Destination number',
+      warning: "Don't share the OTP code with anyone",
+      retry: 'Try Again',
+      resend: 'Resend OTP',
+    },
   },
   dashboard: {
     title: 'Dashboard',

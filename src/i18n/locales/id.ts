@@ -141,6 +141,17 @@ export const id = {
       continueLogin: 'Lanjut Masuk',
       later: 'Nanti Saja',
     },
+    verifyFailed: {
+      status: 'Verifikasi gagal',
+      title: 'Kode OTP salah atau kedaluwarsa',
+      close: 'Tutup',
+      description:
+        'Kode OTP yang Anda masukkan tidak sesuai atau masa berlakunya telah habis. Silakan periksa kembali kode yang dikirimkan ke nomor Anda.',
+      numberLabel: 'Nomor tujuan',
+      warning: 'Jangan bagikan kode OTP ke siapa pun',
+      retry: 'Coba Lagi',
+      resend: 'Kirim Ulang OTP',
+    },
   },
   dashboard: {
     title: 'Dashboard',

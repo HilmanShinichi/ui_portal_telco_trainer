@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom'
 import { Spinner } from '@/components/atoms/Spinner'
 import { OtpInputGroup } from '@/components/molecules/OtpInputGroup'
 import { RegisterSuccessModal } from '@/components/organisms/RegisterSuccessModal'
+import { VerificationFailedModal } from '@/components/organisms/VerificationFailedModal'
 import { ROUTES } from '@/constants/routes'
 import { getApiErrorMessage } from '@/utils/apiError'
 import { formatMsisdn } from '@/utils/format'
@@ -26,21 +27,24 @@ function formatCountdown(totalSeconds: number): string {
 export function OtpVerificationPanel({ msisdn, active }: OtpVerificationPanelProps) {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const [verifyOtp, { isLoading, error }] = useVerifyOtpMutation()
+  const [verifyOtp, { isLoading }] = useVerifyOtpMutation()
   const [requestOtp, { isLoading: isResending, isSuccess: isResent, error: resendError }] =
     useRequestOtpMutation()
   const [seconds, setSeconds] = useState(60)
   const [showSuccess, setShowSuccess] = useState(false)
+  const [showFailed, setShowFailed] = useState(false)
 
   const closeSuccess = useCallback(() => setShowSuccess(false), [])
   const continueToLogin = useCallback(() => {
     setShowSuccess(false)
     navigate(ROUTES.login, { state: { messageKey: 'auth.verifySuccessRedirect' } })
   }, [navigate])
+  const closeFailed = useCallback(() => setShowFailed(false), [])
 
   const {
     control,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<OtpFormValues>({
     resolver: zodResolver(otpSchema),
@@ -59,11 +63,11 @@ export function OtpVerificationPanel({ msisdn, active }: OtpVerificationPanelPro
       await verifyOtp({ msisdn, otp: values.otp }).unwrap()
       setShowSuccess(true)
     } catch {
-      // Pesan error diambil dari state mutation.
+      setShowFailed(true)
     }
   })
 
-  const handleResend = async () => {
+  const handleResend = useCallback(async () => {
     if (!msisdn) return
     try {
       await requestOtp({ msisdn }).unwrap()
@@ -71,7 +75,18 @@ export function OtpVerificationPanel({ msisdn, active }: OtpVerificationPanelPro
     } catch {
       // Error resend ditampilkan lewat state mutation.
     }
-  }
+  }, [msisdn, requestOtp])
+
+  const retryVerification = useCallback(() => {
+    setShowFailed(false)
+    reset({ otp: '' })
+  }, [reset])
+
+  const resendFromModal = useCallback(() => {
+    setShowFailed(false)
+    reset({ otp: '' })
+    void handleResend()
+  }, [reset, handleResend])
 
   const countdown = formatCountdown(seconds)
 
@@ -138,11 +153,6 @@ export function OtpVerificationPanel({ msisdn, active }: OtpVerificationPanelPro
             <p className="text-xs leading-[18px] text-[#5c403c]">{t('auth.otpPanel.notStored')}</p>
           </div>
 
-          {error && (
-            <p role="alert" className="mt-4 rounded-2xl bg-[#FFDAD6]/60 px-4 py-3 text-left text-sm leading-5 font-medium text-[#93000a]">
-              {getApiErrorMessage(error)}
-            </p>
-          )}
           {resendError && (
             <p role="alert" className="mt-4 rounded-2xl bg-[#FFDAD6]/60 px-4 py-3 text-left text-sm leading-5 font-medium text-[#93000a]">
               {getApiErrorMessage(resendError)}
@@ -170,6 +180,13 @@ export function OtpVerificationPanel({ msisdn, active }: OtpVerificationPanelPro
         msisdn={msisdn ?? ''}
         onClose={closeSuccess}
         onContinue={continueToLogin}
+      />
+      <VerificationFailedModal
+        open={showFailed}
+        msisdn={msisdn ?? ''}
+        onClose={closeFailed}
+        onRetry={retryVerification}
+        onResend={resendFromModal}
       />
     </>
   )
