@@ -132,6 +132,18 @@ export const en = {
       resending: 'Resending…',
       resent: 'A new OTP code has been sent.',
     },
+    registerSuccess: {
+      status: 'Registration successful',
+      title: 'Your number is verified',
+      close: 'Close',
+      numberLabel: 'Number',
+      statusLabel: 'Account status',
+      statusValue: 'Active',
+      nextStepLabel: 'Next step',
+      nextStepValue: 'Sign in to dashboard',
+      continueLogin: 'Continue to Sign In',
+      later: 'Maybe Later',
+    },
   },
   dashboard: {
     title: 'Dashboard',

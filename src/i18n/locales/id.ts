@@ -129,6 +129,18 @@ export const id = {
       resending: 'Mengirim ulang…',
       resent: 'Kode OTP baru sudah dikirim.',
     },
+    registerSuccess: {
+      status: 'Registrasi berhasil',
+      title: 'Nomor kamu terverifikasi',
+      close: 'Tutup',
+      numberLabel: 'Nomor',
+      statusLabel: 'Status akun',
+      statusValue: 'Aktif',
+      nextStepLabel: 'Langkah berikutnya',
+      nextStepValue: 'Masuk ke dashboard',
+      continueLogin: 'Lanjut Masuk',
+      later: 'Nanti Saja',
+    },
   },
   dashboard: {
     title: 'Dashboard',
