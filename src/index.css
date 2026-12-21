@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-dvh bg-slate-50 text-slate-900 antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0284c7;
+    outline-offset: 2px;
+  }
+
+  /* Angka pada tabel & nominal tetap rata kolom. */
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Gradien khusus landing page mengikuti desain Stitch (mobile dulu, desktop >= 1024px). */
+.landing-hero-gradient {
+  background: linear-gradient(160deg, #991b1b 0%, #dc2626 75%, #fff5f5 100%);
+}
+
+.landing-cta-gradient {
+  background: linear-gradient(145deg, #991b1b 0%, #dc2626 100%);
+}
+
+@media (min-width: 1024px) {
+  .landing-hero-gradient {
+    background: linear-gradient(135deg, #991b1b 0%, #dc2626 52%, #fff5f5 100%);
+  }
+
+  .landing-featured-card {
+    background: linear-gradient(155deg, #991b1b 0%, #dc2626 100%);
+  }
+
+  .landing-cta-gradient {
+    background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+  }
+}

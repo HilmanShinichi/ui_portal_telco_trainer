@@ -1,0 +1,5 @@
+import { cn } from '@/utils/cn'
+
+export function SkeletonBar({ className }: { className?: string }) {
+  return <div aria-hidden="true" className={cn('animate-pulse rounded-lg bg-slate-200', className)} />
+}

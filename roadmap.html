@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roadmap Bootcamp Frontend — Portal Telco Self-Care (v2.4)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --primary-soft: #e0f2fe;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --rose: #be123c;
+      --rose-soft: #ffe4e6;
+      --emerald: #047857;
+      --emerald-soft: #d1fae5;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #162032;
+      --surface-hover: #1e293b;
+      --border: #253349;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hover: #7dd3fc;
+      --primary-soft: rgba(56, 189, 248, 0.14);
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.14);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.14);
+      --code-bg: #060b16;
+      --code-text: #e2e8f0;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--surface-hover);
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 55%, #115e59 100%);
+      color: #f8fafc;
+      padding: 32px 0 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f0f9ff;
+      letter-spacing: 0.01em;
+    }
+    .hero-badge.accent {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: rgba(125, 211, 252, 0.5);
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3.2vw, 34px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: #bae6fd;
+      max-width: 720px;
+      font-size: 15px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #f8fafc;
+    }
+    .btn-ghost-light:hover { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.4); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    html.dark .btn-primary { color: #0b1120; }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #bae6fd;
+      font-weight: 600;
+    }
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 3px;
+      color: #ffffff;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: #e0f2fe;
+      margin-top: 2px;
+      opacity: 0.9;
+    }
+
+    /* Sticky Tabs */
+    .tabs-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .tabs-scroll {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 8px 0;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      white-space: nowrap;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--surface-hover); color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Main Content */
+    main { padding: 28px 0 60px; }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      margin-bottom: 20px;
+    }
+    .section-header h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+    .section-header p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card + .card { margin-top: 16px; }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 16.5px;
+      font-weight: 700;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-auto { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+
+    /* Pills / Tags */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      gap: 4px;
+    }
+    .pill-blue { background: var(--primary-soft); color: var(--primary); }
+    .pill-indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .pill-teal { background: var(--teal-soft); color: var(--teal); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); }
+    .pill-rose { background: var(--rose-soft); color: var(--rose); }
+    .pill-emerald { background: var(--emerald-soft); color: var(--emerald); }
+
+    /* Order Flow */
+    .flow-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .flow-step {
+      position: relative;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .flow-step.last-step {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+    .flow-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    html.dark .flow-num { color: #0b1120; }
+    .flow-step.last-step .flow-num { background: var(--amber); color: #fff; }
+    html.dark .flow-step.last-step .flow-num { color: #0b1120; }
+    .flow-step strong { font-size: 14.5px; }
+    .flow-step span { font-size: 12.5px; color: var(--text-secondary); line-height: 1.45; }
+
+    /* SVG Flowchart container */
+    .diagram-box {
+      background: var(--surface-alt);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 16px;
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    /* Alert callout */
+    .callout {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      font-size: 13.5px;
+      margin-top: 14px;
+    }
+    .callout.warn {
+      border-left-color: var(--rose);
+      background: var(--rose-soft);
+    }
+    .callout strong { display: block; margin-bottom: 3px; }
+
+    /* Filter Bar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .btn-group {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .btn-group button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-group button.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    html.dark .btn-group button.active { color: #0b1120; }
+
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th {
+      text-align: left;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Disclosure arrow pada label baris tabel perbandingan */
+    .row-disclosure {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--text);
+      font: inherit;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: left;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+    .row-disclosure:hover,
+    .row-disclosure:focus-visible { color: var(--primary); }
+    .row-disclosure:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+    .row-arrow {
+      flex: none;
+      width: 7px;
+      height: 7px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(-45deg);
+      transform-origin: center;
+      transition: transform 0.18s ease;
+      margin-top: -1px;
+    }
+    .row-disclosure[aria-expanded="true"] .row-arrow {
+      transform: rotate(45deg);
+      margin-top: -3px;
+    }
+    tr.viz-row > td { padding: 0 14px 14px; vertical-align: top; }
+    tr.viz-row[hidden] { display: none; }
+    .viz-figure {
+      margin: 0;
+      animation: vizFade 0.22s ease;
+    }
+    @keyframes vizFade {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .viz-figure { animation: none; }
+      .row-arrow { transition: none; }
+    }
+    .viz-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    .viz-figure figcaption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Tech Stack Cards */
+    .tech-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .tech-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .tech-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .tech-name { font-size: 15.5px; font-weight: 700; }
+    .tech-desc { font-size: 13px; color: var(--text-secondary); margin: 0; }
+    .tech-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--primary);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Atomic Levels */
+    .atomic-ladder {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .atomic-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      background: var(--surface);
+      border-top: 4px solid var(--primary);
+    }
+    .atomic-card[data-lvl="2"] { border-top-color: var(--indigo); }
+    .atomic-card[data-lvl="3"] { border-top-color: var(--teal); }
+    .atomic-card[data-lvl="4"] { border-top-color: var(--amber); }
+    .atomic-card[data-lvl="5"] { border-top-color: var(--emerald); }
+    .atomic-card h4 { margin: 4px 0 6px; font-size: 15px; }
+    .atomic-card p { margin: 0 0 8px; font-size: 12.5px; color: var(--text-secondary); }
+    .atomic-examples {
+      font-size: 12px;
+      font-family: var(--mono);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    /* Ref links list */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .ref-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .ref-item:hover { border-color: var(--primary); text-decoration: none; }
+
+    /* Interactive Folder Tree */
+    .tree-container {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 12px;
+      padding: 16px;
+      font-family: var(--mono);
+      font-size: 12.8px;
+      line-height: 1.75;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+    }
+    .tree-node { margin-left: 16px; }
+    .tree-root { margin-left: 0; }
+    .tree-toggle {
+      cursor: pointer;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+    .tree-toggle:hover { color: #e0f2fe; }
+    .tree-file { color: #e2e8f0; }
+    .tree-comment { color: #94a3b8; font-size: 11.8px; margin-left: 8px; }
+    .tree-children.collapsed { display: none; }
+    .tree-caret { display: inline-block; width: 12px; font-size: 10px; transition: transform 0.15s ease; }
+    .tree-toggle.closed .tree-caret { transform: rotate(-90deg); }
+
+    /* Code Blocks */
+    .code-card {
+      background: var(--code-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font);
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--code-text);
+    }
+
+    /* Wireframe Blueprint Mockups */
+    .wf-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .wf-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .wf-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    html.dark .wf-tab.active { color: #0b1120; }
+    .wf-panel { display: none; }
+    .wf-panel.active { display: block; }
+
+    .browser-frame {
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+    }
+    .browser-bar {
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--mono);
+    }
+    .dots { display: flex; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border-strong); }
+    .url-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 10px;
+      flex: 1;
+      max-width: 420px;
+    }
+    .wf-body { padding: 20px; }
+    .wf-input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .wf-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 4px; }
+    .otp-row { display: flex; gap: 8px; }
+    .otp-box {
+      width: 42px; height: 44px;
+      border: 1.5px solid var(--primary);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 18px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: var(--mono);
+    }
+    .skeleton {
+      height: 18px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, var(--surface-hover) 25%, var(--border) 50%, var(--surface-hover) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .pay-method {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      background: var(--surface-alt);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .pay-method.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .wizard-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .wiz-pill {
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .wiz-pill.current { background: var(--primary); color: #fff; border-color: var(--primary); }
+    html.dark .wiz-pill.current { color: #0b1120; }
+    .wiz-pill.completed { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 32px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    @media print {
+      .tabs-bar, .hero-actions, .copy-btn { display: none !important; }
+      .tab-panel { display: block !important; page-break-after: always; }
+      body { background: #fff; color: #000; }
+    }
+  </style>
+<meta name="description" content="Roadmap bootcamp frontend Portal Telco Self-Care untuk student: overview, tech stack, Atomic Design, wireframe, contoh kode, dan audit keamanan." />
+  <meta name="theme-color" content="#075985" />
+  <style>
+    /* Modern learning UI: blue identity, readable hierarchy, responsive reflow. */
+    :root{
+      --bg:#f0f9ff; --surface:#ffffff; --surface-alt:#f8fbff; --surface-hover:#e0f2fe;
+      --border:#bae6fd; --border-strong:#7dd3fc; --text:#111827; --text-secondary:#475569; --text-muted:#526173;
+      --primary:#0369a1; --primary-hover:#075985; --primary-soft:#e0f2fe;
+      --indigo:#4338ca; --indigo-soft:#e0e7ff; --teal:#0f766e; --teal-soft:#ccfbf1;
+      --amber:#92400e; --amber-soft:#fef3c7; --rose:#be123c; --rose-soft:#ffe4e6;
+      --emerald:#047857; --emerald-soft:#d1fae5; --code-bg:#111827; --code-text:#f8fafc;
+      --shadow-sm:0 2px 10px rgba(7,89,133,.07); --shadow-md:0 18px 45px rgba(7,89,133,.13);
+      --radius:24px; --radius-sm:14px;
+    }
+    html.dark{
+      --bg:#0b1120; --surface:#111827; --surface-alt:#172033; --surface-hover:#1f2937;
+      --border:#1e3a5f; --border-strong:#075985; --text:#f8fafc; --text-secondary:#cbd5e1; --text-muted:#b6c2d2;
+      --primary:#7dd3fc; --primary-hover:#bae6fd; --primary-soft:rgba(14,165,233,.22);
+      --indigo:#a5b4fc; --indigo-soft:rgba(99,102,241,.2); --teal:#5eead4; --teal-soft:rgba(20,184,166,.18);
+      --amber:#fcd34d; --amber-soft:rgba(245,158,11,.18); --rose:#fda4af; --rose-soft:rgba(244,63,94,.18);
+      --emerald:#6ee7b7; --emerald-soft:rgba(16,185,129,.18); --code-bg:#030712; --code-text:#f8fafc;
+      --shadow-sm:0 2px 12px rgba(0,0,0,.28); --shadow-md:0 18px 45px rgba(0,0,0,.38);
+    }
+    html{scroll-padding-top:96px}
+    body{font-size:16px;line-height:1.65;overflow-x:hidden}
+    .container{max-width:1240px;padding-inline:clamp(16px,3vw,32px)}
+    .skip-link{position:fixed;left:16px;top:-80px;z-index:100;background:#111827;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700}
+    .skip-link:focus{top:16px;color:#fff}
+    :focus-visible{outline:3px solid #f59e0b;outline-offset:3px;border-radius:6px}
+    button,a,input,select,summary,label{cursor:pointer}
+    button:disabled{cursor:not-allowed;opacity:.62}
+    .btn,.tab-btn,.wf-tab,.btn-group button,.copy-btn{min-height:44px}
+    .btn{border-radius:999px;padding:10px 18px;font-size:14px}
+    .btn-primary{background:#0369a1;border-color:#0369a1;color:#fff}
+    .btn-primary:hover{background:#075985;border-color:#075985}
+    html.dark .btn-primary{color:#fff}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#082f49 0%,#075985 52%,#0f766e 100%);color:#fff;padding:clamp(34px,6vw,64px) 0 clamp(42px,6vw,72px);border:0;border-radius:0 0 clamp(32px,6vw,64px) clamp(32px,6vw,64px)}
+    .hero::after{content:"";position:absolute;width:520px;height:520px;right:-190px;top:-300px;border:64px solid rgba(255,255,255,.09);border-radius:50%;pointer-events:none}
+    .hero .container{position:relative;z-index:1}
+    .hero h1{font-size:clamp(30px,5vw,52px);max-width:900px;letter-spacing:-.035em}
+    .hero p{color:#fff;font-size:clamp(16px,2vw,19px);max-width:820px}
+    .hero-badge{background:rgba(8,47,73,.42);border-color:rgba(255,255,255,.42);color:#fff;padding:7px 13px}
+    .hero-badge.accent{background:#fff;color:#075985;border-color:#fff}
+    .btn-ghost-light{background:rgba(8,47,73,.35);border-color:rgba(255,255,255,.55);color:#fff}
+    .btn-ghost-light:hover{background:#fff;color:#075985;border-color:#fff}
+    .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:30px}
+    .kpi-card{background:rgba(8,47,73,.38);border:1px solid rgba(255,255,255,.34);border-radius:22px;padding:18px;backdrop-filter:none}
+    .kpi-label,.kpi-sub{color:#e0f2fe}.kpi-value{font-size:clamp(21px,3vw,28px)}
+    .tabs-bar{top:12px;background:transparent;border:0;box-shadow:none;margin-top:18px}
+    .tabs-scroll{display:flex;gap:6px;overflow-x:auto;padding:7px;background:var(--surface);border:1px solid var(--border);border-radius:999px;box-shadow:var(--shadow-md);scrollbar-width:thin}
+    .tab-btn{flex:0 0 auto;border-radius:999px;padding:10px 17px;color:var(--text-secondary)}
+    .tab-btn:hover{background:var(--surface-hover);color:var(--text)}
+    .tab-btn.active{background:#0369a1;color:#fff;box-shadow:0 8px 20px rgba(3,105,161,.28)}
+    main.container{padding-top:clamp(28px,4vw,48px);padding-bottom:56px}
+    .section-header{max-width:860px;margin-bottom:24px}
+    .section-header h2{font-size:clamp(27px,4vw,40px);line-height:1.15;letter-spacing:-.03em}
+    .section-header p{font-size:17px;color:var(--text-secondary)}
+    .card,.browser-frame,.code-card,.tree-container{border-radius:24px;box-shadow:var(--shadow-sm)}
+    .card{padding:clamp(18px,3vw,30px);margin-bottom:20px}
+    .grid-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+    .grid-3,.grid-auto{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+    .flow-strip,.atomic-ladder,.ref-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+    .flow-step,.atomic-card,.tech-card,.ref-item{border-radius:20px}
+    .table-wrap{overflow:auto;border-radius:20px;max-width:100%}
+    .table-wrap table{min-width:720px}
+    th,td{padding:13px 14px}
+    pre{overflow:auto;max-width:100%}
+    .toolbar{align-items:flex-end;gap:16px}
+    .btn-group{flex-wrap:wrap;border-radius:999px;padding:4px}
+    .btn-group button{border-radius:999px;padding-inline:15px}
+    .btn-group button.active{background:#0369a1;color:#fff}
+    .wf-pills,.wizard-steps{gap:8px}
+    .wf-tab,.wiz-pill{min-height:44px;padding:10px 16px}
+    .wf-tab.active,.wiz-pill.current{background:#0369a1;color:#fff;border-color:#0369a1}
+    .wf-input{min-height:48px;font-size:16px;border-radius:14px}
+    .wf-label{font-weight:700;color:var(--text)}
+    .pay-method{min-height:52px;border-radius:18px}
+    .pay-method.selected{border-color:#0369a1;background:var(--primary-soft);color:var(--text)}
+    .otp-box{width:48px;height:56px}
+    img,svg,video,iframe{max-width:100%}
+    .diagram-box{overflow-x:auto;border-radius:20px}
+    footer{padding:28px 0 44px;color:var(--text-secondary)}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media (max-width:1024px){.hero-top{display:grid}.hero-actions{justify-content:flex-start}.toolbar{align-items:stretch}}
+    @media (max-width:768px){
+      html{scroll-padding-top:82px} body{font-size:15.5px}.container{padding-inline:16px}
+      .tabs-bar{top:8px;margin-top:12px}.tabs-scroll{border-radius:24px}
+      .hero-actions .btn{flex:1 1 150px;justify-content:center}
+      .kpi-grid{grid-template-columns:1fr 1fr}.card{padding:19px;border-radius:22px}
+      .toolbar>div:first-child{width:100%}.btn-group{width:100%}.btn-group button{flex:1 1 auto}
+      .table-wrap table{min-width:680px}
+      .otp-row{gap:6px}.otp-box{width:44px;height:52px;padding:0}
+    }
+    @media (max-width:480px){
+      .kpi-grid{grid-template-columns:1fr}.hero{border-radius:0 0 34px 34px}
+      .badge-row{gap:6px}.hero-badge{font-size:11.5px}.tab-btn{padding-inline:14px}
+      .section-header h2{font-size:28px}.card{padding:17px}.btn{width:auto}
+      .hero-actions{display:grid;grid-template-columns:1fr}
+    }
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+    /* VSCode Dark+ syntax highlighting: editor colors make token roles scannable. */
+    :root,html.dark{--code-bg:#1e1e1e;--code-text:#d4d4d4;--mono:"Cascadia Code","Cascadia Mono",Consolas,"Liberation Mono",Menlo,Monaco,monospace}
+    .code-card{background:#1e1e1e;color:#d4d4d4;border:1px solid #3c3c3c;border-radius:12px;overflow:hidden}
+    .code-head{background:#252526;color:#cccccc;border-bottom:1px solid #3c3c3c;font-family:var(--mono)}
+    .code-head em{color:#9cdcfe}
+    .copy-btn{background:#2d2d30;color:#f0f0f0;border:1px solid #555555;border-radius:6px}
+    .copy-btn:hover{background:#3e3e42;color:#ffffff}
+    .code-card pre{background:#1e1e1e;color:#d4d4d4;padding:16px 18px;overflow-x:auto;max-width:100%;tab-size:2}
+    .code-card pre code{background:transparent;border:0;padding:0;color:inherit;font-family:var(--mono);font-size:13.5px;line-height:1.65;white-space:pre}
+    .code-card pre code.hljs{background:#1e1e1e;color:#d4d4d4;padding:0;font-family:var(--mono)}
+    @media print{
+      .tabs-bar,.hero-actions,.toolbar,.skip-link{display:none!important}
+      .hero{background:#fff;color:#111;border-radius:0;padding:20px 0}.hero p,.kpi-label,.kpi-sub{color:#111}
+      .kpi-card{background:#fff;border-color:#999}.tab-panel{display:block!important;break-before:page}
+      .card,.browser-frame{box-shadow:none;break-inside:avoid}main.container{padding-top:12px}
+      .code-card{background:#fff;color:#111;border-color:#999}.code-head{background:#f3f4f6;color:#111;border-color:#999}
+      .code-card pre{background:#fff;color:#111}.code-card pre code span{color:#111!important}
+    }
+
+
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/vs2015.min.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke materi utama</a>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <div class="badge-row">
+            <span class="hero-badge accent">v2.4 · Materi Student</span>
+            <span class="hero-badge">React + Vite + TS + Tailwind</span>
+            <span class="hero-badge">Atomic Design + Modular</span>
+            <span class="hero-badge">RTK Query + RHF + Zod</span>
+          </div>
+          <h1>Roadmap Bootcamp Frontend — Portal Telco Self-Care</h1>
+          <p>Alur utama dimulai dari <strong>Landing Page → Register → Login/Logout → Dashboard → Fitur &amp; Beli Paket → Profile</strong>, kemudian <strong>Beli Kartu (Fisik/eSIM &amp; Aktivasi NIK)</strong> ditempatkan pada tahap akhir.</p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-ghost-light" id="themeToggle" type="button">Mode gelap</button>
+          <button class="btn btn-ghost-light" id="printBtn" type="button">Cetak / PDF</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Alur Utama</div>
+          <div class="kpi-value">Landing → Beli Kartu</div>
+          <div class="kpi-sub">Register, Login/Logout, Dashboard, Fitur &amp; Beli Paket, Profile</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Urutan Modul Utama</div>
+          <div class="kpi-value">7 Modul</div>
+          <div class="kpi-sub">Beli Kartu ditaruh di tahap akhir</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Fondasi</div>
+          <div class="kpi-value">Responsive + Acceptance</div>
+          <div class="kpi-sub">Mobile-first, aksesibilitas dasar, kriteria selesai tiap lab</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Standar Kualitas</div>
+          <div class="kpi-value">Production-Grade</div>
+          <div class="kpi-sub">Responsive, Acceptance Criteria, Loading/Empty/Error, Security</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY NAVIGATION TABS -->
+  <nav class="tabs-bar" aria-label="Navigasi Roadmap">
+    <div class="container">
+      <div class="tabs-scroll" id="mainTabs" role="tablist" aria-label="Bagian materi">
+        <button class="tab-btn active" id="tabbtn-overview" data-tab="overview" type="button" role="tab" aria-controls="tab-overview" aria-selected="true" tabindex="0">1. Overview &amp; Flow</button>
+        <button class="tab-btn" id="tabbtn-stack" data-tab="stack" type="button" role="tab" aria-controls="tab-stack" aria-selected="false" tabindex="-1">2. Tech Stack &amp; Docs</button>
+        <button class="tab-btn" id="tabbtn-atomic" data-tab="atomic" type="button" role="tab" aria-controls="tab-atomic" aria-selected="false" tabindex="-1">3. Atomic Design</button>
+        <button class="tab-btn" id="tabbtn-folder" data-tab="folder" type="button" role="tab" aria-controls="tab-folder" aria-selected="false" tabindex="-1">4. Folder &amp; RTK</button>
+        <button class="tab-btn" id="tabbtn-wireframe" data-tab="wireframe" type="button" role="tab" aria-controls="tab-wireframe" aria-selected="false" tabindex="-1">5. Wireframe Blueprint</button>
+        <button class="tab-btn" id="tabbtn-code" data-tab="code" type="button" role="tab" aria-controls="tab-code" aria-selected="false" tabindex="-1">6. Contoh Kode &amp; Audit</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="main-content" tabindex="-1">
+
+    <!-- ==================== TAB 1: OVERVIEW & FLOW ==================== -->
+    <section class="tab-panel active" id="tab-overview" role="tabpanel" aria-labelledby="tabbtn-overview" tabindex="0">
+      <div class="section-header">
+        <h2>Urutan Pengembangan Baru &amp; Flowchart</h2>
+        <p>Landing Page menjadi pintu masuk publik, fondasi responsive/accessibility dan autentikasi dibangun sejak awal, lalu alur beli paket diselesaikan sebelum wizard pembelian kartu memanfaatkan ulang komponen form &amp; validasi Zod di tahap akhir.</p>
+      </div>
+
+      <div class="card">
+        <h3>Urutan 7 Modul Utama (Updated)</h3>
+        <div class="flow-strip">
+          <div class="flow-step">
+            <span class="flow-num">1</span>
+            <strong>Landing Page</strong>
+            <span>Hero, paket, fitur, kuota keluarga, alur SIM, keamanan, serta CTA Register/Login yang responsive.</span>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">2</span>
+            <strong>Register</strong>
+            <span>Form nomor HP, validasi password (RHF + Zod), dan alur verifikasi OTP.</span>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">3</span>
+            <strong>Login &amp; Logout</strong>
+            <span>Login password &amp; OTP, logout, integrasi <code>authApi</code> / <code>authSlice</code>, <code>ProtectedRoute</code>, dan halaman 404.</span>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">4</span>
+            <strong>Dashboard</strong>
+            <span>Ringkasan kuota/pulsa, grafik pemakaian data, dan <em>switching</em> multi-MSISDN.</span>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">5</span>
+            <strong>Fitur &amp; Beli Paket</strong>
+            <span>Katalog, compare, mulai dan selesaikan beli paket, dompet pulsa (QRIS/VA/CC), dan redeem voucher.</span>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">6</span>
+            <strong>Profile</strong>
+            <span>Edit data pelanggan serta manajemen anggota &amp; alokasi kuota keluarga.</span>
+          </div>
+          <div class="flow-step last-step">
+            <span class="flow-num">7</span>
+            <strong>Beli Kartu (Akhir)</strong>
+            <span>Wizard 6 tahap kartu fisik/eSIM, alamat, pembayaran, lacak resi &amp; aktivasi NIK.</span>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Kenapa urutan ini lebih efektif?</strong>
+          Komponen responsive dari Landing Page, <code>FormField</code>, <code>OtpInputGroup</code>, <code>Modal</code>, pola <code>Zod</code>, dan <code>invalidatesTags</code> RTK Query sudah matang saat mengerjakan Auth dan Beli Paket—sehingga pembangunan wizard Beli Kartu 6 tahap di tahap akhir menjadi jauh lebih cepat dan minim duplikasi.
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Flowchart Alur Pengguna (Self-Care Utama)</h3>
+        <div class="diagram-box">
+          <svg viewBox="0 0 1120 155" width="100%" style="min-width: 900px; display: block;" role="img" aria-label="Flowchart alur utama Landing Page ke Beli Kartu">
+            <defs>
+              <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                <polygon points="0 0, 10 3.5, 0 7" fill="#0284c7" />
+              </marker>
+            </defs>
+            <rect x="468" y="10" width="492" height="132" rx="14" fill="rgba(2,132,199,0.07)" stroke="#0284c7" stroke-dasharray="6 4" stroke-width="1.5" />
+            <text x="714" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#0284c7">AREA PROTECTED ROUTE (Wajib Autentikasi)</text>
+            <rect x="12" y="52" width="132" height="58" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+            <text x="78" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1. Landing</text>
+            <text x="78" y="95" text-anchor="middle" font-size="10" fill="#475569">Hero · Paket · CTA</text>
+            <line x1="144" y1="81" x2="164" y2="81" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
+            <rect x="168" y="52" width="132" height="58" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+            <text x="234" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">2. Register</text>
+            <text x="234" y="95" text-anchor="middle" font-size="10" fill="#475569">No. HP + Zod + OTP</text>
+            <line x1="300" y1="81" x2="320" y2="81" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
+            <rect x="324" y="52" width="132" height="58" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8" />
+            <text x="390" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">3. Login/Logout</text>
+            <text x="390" y="95" text-anchor="middle" font-size="10" fill="#475569">Auth · Guard · 404</text>
+            <line x1="456" y1="81" x2="476" y2="81" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
+            <rect x="480" y="52" width="132" height="58" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.8" />
+            <text x="546" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">4. Dashboard</text>
+            <text x="546" y="95" text-anchor="middle" font-size="10" fill="#475569">Chart + Multi-MSISDN</text>
+            <line x1="612" y1="81" x2="632" y2="81" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
+            <rect x="636" y="52" width="132" height="58" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" />
+            <text x="702" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">5. Fitur/Beli Paket</text>
+            <text x="702" y="95" text-anchor="middle" font-size="10" fill="#475569">Katalog · Wallet · Voucher</text>
+            <line x1="768" y1="81" x2="788" y2="81" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
+            <rect x="792" y="52" width="132" height="58" rx="10" fill="#ffffff" stroke="#047857" stroke-width="1.8" />
+            <text x="858" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">6. Profile</text>
+            <text x="858" y="95" text-anchor="middle" font-size="10" fill="#475569">Akun &amp; Kuota Keluarga</text>
+            <line x1="924" y1="81" x2="944" y2="81" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
+            <rect x="948" y="52" width="132" height="58" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+            <text x="1014" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">7. Beli Kartu</text>
+            <text x="1014" y="95" text-anchor="middle" font-size="10" fill="#78350f">Fisik/eSIM · Resi · NIK</text>
+            <text x="234" y="136" text-anchor="middle" font-size="10.5" fill="#64748b">Publik: Landing dan AuthLayout</text>
+            <text x="1014" y="136" text-anchor="middle" font-size="10.5" fill="#92400e">Publik / Login (Opsi)</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Flowchart Wizard Beli Kartu 6 Tahap (Modul Akhir)</h3>
+        <div class="diagram-box">
+          <svg viewBox="0 0 980 105" width="100%" style="min-width: 760px; display: block;" role="img" aria-label="Flowchart wizard beli kartu 6 tahap">
+            <defs>
+              <marker id="arrowAmber" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                <polygon points="0 0, 10 3.5, 0 7" fill="#b45309" />
+              </marker>
+            </defs>
+            <rect x="10" y="20" width="136" height="60" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="1.6" />
+            <text x="78" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Step 1 · Tipe SIM</text>
+            <text x="78" y="63" text-anchor="middle" font-size="10" fill="#475569">Kartu Fisik / eSIM</text>
+
+            <line x1="146" y1="50" x2="170" y2="50" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrowAmber)" />
+
+            <rect x="174" y="20" width="136" height="60" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="1.6" />
+            <text x="242" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Step 2 · Nomor</text>
+            <text x="242" y="63" text-anchor="middle" font-size="10" fill="#475569">Pilih MSISDN &amp; Paket</text>
+
+            <line x1="310" y1="50" x2="334" y2="50" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrowAmber)" />
+
+            <rect x="338" y="20" width="136" height="60" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="1.6" />
+            <text x="406" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Step 3 · Alamat</text>
+            <text x="406" y="63" text-anchor="middle" font-size="10" fill="#475569">Pengiriman / Email eSIM</text>
+
+            <line x1="474" y1="50" x2="498" y2="50" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrowAmber)" />
+
+            <rect x="502" y="20" width="142" height="60" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="1.6" />
+            <text x="573" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Step 4 · Checkout</text>
+            <text x="573" y="63" text-anchor="middle" font-size="10" fill="#475569">QRIS · Bank VA · CC</text>
+
+            <line x1="644" y1="50" x2="668" y2="50" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrowAmber)" />
+
+            <rect x="672" y="20" width="136" height="60" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="1.6" />
+            <text x="740" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Step 5 · Lacak Resi</text>
+            <text x="740" y="63" text-anchor="middle" font-size="10" fill="#475569">Timeline Pengiriman</text>
+
+            <line x1="808" y1="50" x2="832" y2="50" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrowAmber)" />
+
+            <rect x="836" y="20" width="134" height="60" rx="9" fill="#ffe4e6" stroke="#be123c" stroke-width="1.8" />
+            <text x="903" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Step 6 · Aktivasi</text>
+            <text x="903" y="63" text-anchor="middle" font-size="10" fill="#9f1239">NIK/KK (Non-Persist)</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:16px;">
+        <div class="card">
+          <span class="pill pill-blue">Production-Grade</span>
+          <h3 style="margin-top:10px;">Optimistic Update &amp; Skeleton</h3>
+          <p style="font-size:13.5px; color:var(--text-secondary); margin:0;">Pembaruan toggle paket/favorit langsung terasa instan menggunakan <code>onQueryStarted</code> + <em>rollback</em> saat API gagal, dilengkapi <em>skeleton loading</em> agar tidak terjadi <em>layout shift</em>.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-rose">Security Guardrail</span>
+          <h3 style="margin-top:10px;">Zero Sensitive Storage</h3>
+          <p style="font-size:13.5px; color:var(--text-secondary); margin:0;">Password, kode OTP, CVV/nomor kartu kredit, dan NIK/KK hanya hidup di memory state RHF saat submit—dilarang tersimpan di <code>localStorage</code>, <code>sessionStorage</code>, maupun Redux Persist.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-emerald">State Handling</span>
+          <h3 style="margin-top:10px;">Loading, Empty &amp; Error State</h3>
+          <p style="font-size:13.5px; color:var(--text-secondary); margin:0;">Setiap section data punya keadaan yang jelas: skeleton saat loading, pesan dan CTA saat data kosong, serta pesan dan tombol coba lagi saat request gagal.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: TECH STACK & DOCS ==================== -->
+    <section class="tab-panel" id="tab-stack" role="tabpanel" aria-labelledby="tabbtn-stack" tabindex="0" hidden>
+      <div class="section-header">
+        <h2>Tech Stack &amp; Link Dokumentasi Resmi</h2>
+        <p>Semua referensi langsung mengarah ke dokumentasi resmi masing-masing teknologi yang dipakai pada Portal Telco Self-Care.</p>
+      </div>
+      <div class="card" style="border-color:var(--border-strong);background:linear-gradient(135deg,var(--surface) 0%,var(--primary-soft) 100%);">
+        <h3>Materi pendamping setup library</h3>
+        <p style="color:var(--text-secondary);">Panduan terpisah berisi perintah CLI, file konfigurasi, contoh kode, alasan pemakaian, contoh fitur Portal Telco, dan checkpoint untuk RTK, RTK Query, React Router, React Hook Form + Zod, serta Recharts.</p>
+        <a class="btn btn-primary" href="materi-setup-library.html">Buka Materi Install &amp; Konfigurasi Library</a>
+      </div>
+      <div class="grid-auto" id="techGrid"></div>
+    </section>
+
+    <!-- ==================== TAB 3: ATOMIC DESIGN ==================== -->
+    <section class="tab-panel" id="tab-atomic" role="tabpanel" aria-labelledby="tabbtn-atomic" tabindex="0" hidden>
+      <div class="section-header">
+        <h2>Konsep Atomic Design</h2>
+        <p>Metodologi perancangan sistem antarmuka oleh <strong>Brad Frost</strong> yang memecah UI dari unit terkecil hingga menjadi halaman utuh dalam 5 tingkatan hierarki.</p>
+      </div>
+
+      <div class="card">
+        <h3>Apa itu Atomic Design &amp; Referensi Resminya?</h3>
+        <p style="font-size:14px; color:var(--text-secondary); margin-top:0;">
+          Alih-alih membangun halaman sebagai satu file monolith sekali pakai, <strong>Atomic Design</strong> menyusun komponen secara bertingkat seperti kimia: elemen dasar (<em>atoms</em>) digabung menjadi kelompok fungsi kecil (<em>molecules</em>), lalu menjadi blok fitur utuh (<em>organisms</em>), diletakkan dalam kerangka layout (<em>templates</em>), hingga berisi data nyata dari API menjadi halaman (<em>pages</em>).
+        </p>
+        <div class="ref-grid">
+          <a class="ref-item" href="https://atomicdesign.bradfrost.com" target="_blank" rel="noopener noreferrer">
+            <span>📘 Buku Online Atomic Design</span><span>↗</span>
+          </a>
+          <a class="ref-item" href="https://atomicdesign.bradfrost.com/chapter-2/" target="_blank" rel="noopener noreferrer">
+            <span>🧩 Chapter 2: Metodologi 5 Level</span><span>↗</span>
+          </a>
+          <a class="ref-item" href="https://bradfrost.com/blog/post/atomic-web-design/" target="_blank" rel="noopener noreferrer">
+            <span>📝 Artikel Asli Atomic Web Design</span><span>↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Pemetaan 5 Level ke Portal Telco Self-Care</h3>
+        <div class="atomic-ladder">
+          <div class="atomic-card" data-lvl="1">
+            <span class="pill pill-blue">Level 1</span>
+            <h4>Atoms</h4>
+            <p>Elemen UI terkecil tanpa logika bisnis, tidak bisa dipecah lagi tanpa kehilangan fungsi.</p>
+            <div class="atomic-examples">Button · Input · Label<br/>Badge · Icon · Spinner<br/>Avatar · SkeletonBar</div>
+          </div>
+          <div class="atomic-card" data-lvl="2">
+            <span class="pill pill-indigo">Level 2</span>
+            <h4>Molecules</h4>
+            <p>Gabungan beberapa atom yang bekerja sama untuk satu fungsi UI sederhana.</p>
+            <div class="atomic-examples">FormField (Label+Input+Err)<br/>OtpInputGroup · SearchBar<br/>PriceTag · StatCard</div>
+          </div>
+          <div class="atomic-card" data-lvl="3">
+            <span class="pill pill-teal">Level 3</span>
+            <h4>Organisms</h4>
+            <p>Blok antarmuka kompleks yang berdiri sendiri; tempat logika fitur mulai hidup.</p>
+            <div class="atomic-examples">RegisterForm · LoginOtpForm<br/>UsageChartPanel · MsisdnSwitcher<br/>PackageComparisonTable<br/>FamilyQuotaPanel · SimOrderStepper</div>
+          </div>
+          <div class="atomic-card" data-lvl="4">
+            <span class="pill pill-amber">Level 4</span>
+            <h4>Templates</h4>
+            <p>Kerangka layout halaman tanpa data asli (struktur grid, header, sidebar, <code>Outlet</code>).</p>
+            <div class="atomic-examples">AuthLayout<br/>DashboardLayout<br/>CheckoutWizardLayout</div>
+          </div>
+          <div class="atomic-card" data-lvl="5">
+            <span class="pill pill-emerald">Level 5</span>
+            <h4>Pages</h4>
+            <p>Instance nyata template yang terhubung ke Route, RTK Query, dan Redux state.</p>
+            <div class="atomic-examples">RegisterPage · LoginPage<br/>DashboardPage · PackageCatalogPage<br/>WalletPage · RedeemVoucherPage<br/>ProfilePage · BuySimWizardPage</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Alasan Memilih Atomic Design</h3>
+        <div class="grid-2" style="margin-top:10px;">
+          <ul style="margin:0; padding-left:20px; font-size:13.8px; color:var(--text-secondary);">
+            <li><strong>Mempercepat tahap berikutnya:</strong> <code>FormField</code>, <code>Button</code>, <code>Modal</code>, dan <code>Alert</code> dari Register/Login langsung dipakai ulang di Redeem Voucher, Profile, dan wizard Beli Kartu.</li>
+            <li><strong>Konsistensi lintas modul:</strong> Perubahan gaya tombol atau pesan error cukup dilakukan di 1 file atom, seluruh portal otomatis seragam.</li>
+            <li><strong>State UI konsisten:</strong> Loading, empty, dan error memakai atom/molecule yang sama sehingga pesan, skeleton, dan CTA tidak berubah-ubah antar-modul.</li>
+          </ul>
+          <ul style="margin:0; padding-left:20px; font-size:13.8px; color:var(--text-secondary);">
+            <li><strong>Selaras dengan Figma:</strong> Bahasa tim developer dan UI/UX designer sinkron dari token dasar sampai halaman.</li>
+            <li><strong>Aman dikerjakan paralel:</strong> Batas tanggung jawab file jelas; developer A bisa membangun Profile sementara developer B mengerjakan Beli Kartu.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Perbandingan: Atomic Design vs Tidak Atomic (Page-Based Monolith)</h3>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Aspek</th>
+                <th>Atomic Design (+ Modular)</th>
+                <th>Tidak Atomic (Langsung per Halaman)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <button
+                    class="row-disclosure"
+                    id="structVizToggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="structVizPanel"
+                  >
+                    <span class="row-arrow" aria-hidden="true"></span>
+                    <span>Struktur Komponen</span>
+                  </button>
+                </td>
+                <td>Dipecah hierarkis (<em>atom → molecule → organism → template → page</em>).</td>
+                <td>Satu file halaman bisa ratusan baris berisi JSX, style, dan logic sekaligus.</td>
+              </tr>
+              <tr class="viz-row" id="structVizPanel" hidden>
+                <td colspan="3">
+                  <figure class="viz-figure">
+                    <img
+                      src="https://i.imageupload.app/28d27ee61e59a290bcbb.jpeg"
+                      alt="Ilustrasi perbandingan struktur komponen antara penerapan Atomic Design dan struktur per halaman"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption>Ilustrasi perbandingan struktur komponen — mengacu pada baris <strong>Struktur Komponen</strong> di atas.</figcaption>
+                  </figure>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <button
+                    class="row-disclosure"
+                    id="dupVizToggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="dupVizPanel"
+                  >
+                    <span class="row-arrow" aria-hidden="true"></span>
+                    <span>Duplikasi Kode</span>
+                  </button>
+                </td>
+                <td>Rendah; input, tombol, card, modal dipakai ulang lintas modul.</td>
+                <td>Tinggi; tiap halaman sering <em>copy-paste</em> elemen yang mirip.</td>
+              </tr>
+              <tr class="viz-row" id="dupVizPanel" hidden>
+                <td colspan="3">
+                  <figure class="viz-figure">
+                    <img
+                      src="https://i.imageupload.app/02d8d7037313abab26d4.webp"
+                      alt="Ilustrasi perbandingan duplikasi kode antara penerapan Atomic Design dan struktur per halaman"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption>Ilustrasi perbandingan duplikasi kode — mengacu pada baris <strong>Duplikasi Kode</strong> di atas.</figcaption>
+                  </figure>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Perawatan &amp; Perubahan UI</strong></td>
+                <td>Cepat; ubah di satu sumber komponen, semua halaman konsisten.</td>
+                <td>Rawan bug &amp; tidak konsisten karena harus mengubah satu per satu di banyak file.</td>
+              </tr>
+              <tr>
+                <td><strong>Konsistensi State UI</strong></td>
+                <td>Skeleton, empty state, error state, dan CTA memakai komponen bersama yang seragam.</td>
+                <td>Tiap halaman membuat pola state sendiri sehingga tampilan dan perilaku mudah berbeda.</td>
+              </tr>
+              <tr>
+                <td><strong>Kecepatan Awal</strong></td>
+                <td>Sedikit lebih lambat di jam pertama (setup komponen dasar dulu).</td>
+                <td>Terasa cepat di 1–2 halaman pertama, lalu melambat drastis saat fitur bertambah.</td>
+              </tr>
+              <tr>
+                <td><strong>Skalabilitas</strong></td>
+                <td>Sangat cocok untuk aplikasi multi-modul &amp; tim &gt; 1 orang.</td>
+                <td>Hanya praktis untuk landing page kecil atau prototipe 1–2 halaman.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: STRUKTUR FOLDER & RTK ==================== -->
+    <section class="tab-panel" id="tab-folder" role="tabpanel" aria-labelledby="tabbtn-folder" tabindex="0" hidden>
+      <div class="section-header">
+        <h2>Struktur Folder Modular + Atomic + RTK</h2>
+        <p>Komponen UI murni lintas fitur ada di <code>src/components/</code> (Atomic), sedangkan endpoint RTK Query, slice Redux, skema Zod, dan organism spesifik bisnis dikelompokkan per modul di <code>src/features/</code>.</p>
+      </div>
+
+      <div class="toolbar">
+        <div style="font-size:13px; color:var(--text-secondary);">Klik nama folder untuk membuka / menutup sub-folder.</div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-sm" id="expandAllBtn" type="button">Buka Semua</button>
+          <button class="btn btn-sm" id="collapseAllBtn" type="button">Tutup Semua</button>
+        </div>
+      </div>
+
+      <div class="tree-container" id="folderTree"></div>
+
+      <div class="grid-3" style="margin-top:18px;">
+        <div class="card">
+          <span class="pill pill-blue">Server State</span>
+          <h3 style="margin-top:10px;">RTK Query (<code>baseApi.ts</code>)</h3>
+          <p style="font-size:13.5px; color:var(--text-secondary); margin:0;">Menangani seluruh fetching, cache otomatis, loading/error state, dan invalidasi lewat <code>injectEndpoints</code> + <code>tagTypes</code>. Mutasi sukses (misal redeem voucher) otomatis me-refetch Dashboard &amp; Wallet.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-indigo">Client State</span>
+          <h3 style="margin-top:10px;">Redux Slice (<code>createSlice</code>)</h3>
+          <p style="font-size:13.5px; color:var(--text-secondary); margin:0;">Khusus state global antarkomponen yang bukan data mentah API: status sesi (<code>isAuthenticated</code>), <code>activeMsisdn</code>, daftar ID paket dibandingkan, dan draft wizard non-sensitif.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-rose">Form &amp; Sensitive State</span>
+          <h3 style="margin-top:10px;">React Hook Form + Zod</h3>
+          <p style="font-size:13.5px; color:var(--text-secondary); margin:0;">Input sensitif seperti password, OTP, CVV, dan NIK/KK tetap berada lokal di memori form, dikirim langsung via mutasi API, dan tidak pernah ditulis ke Web Storage.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: WIREFRAME BLUEPRINT ==================== -->
+    <section class="tab-panel" id="tab-wireframe" role="tabpanel" aria-labelledby="tabbtn-wireframe" tabindex="0" hidden>
+      <div class="section-header">
+        <h2>Blueprint &amp; Wireframe Interaktif</h2>
+        <p>Pratinjau arsitektur layar tiap modul sesuai urutan baru. Coba ganti MSISDN, uji skeleton loading, toggle optimistic update, metode pembayaran, atau jalankan wizard beli kartu 6 tahap.</p>
+      </div>
+
+      <div class="wf-pills" id="wfTabs" role="tablist" aria-label="Blueprint wireframe">
+        <button class="wf-tab active" id="wfbtn-register" data-wf="register" type="button" role="tab" aria-controls="wf-register" aria-selected="true" tabindex="0">1. Register &amp; OTP</button>
+        <button class="wf-tab" id="wfbtn-login" data-wf="login" type="button" role="tab" aria-controls="wf-login" aria-selected="false" tabindex="-1">2. Login</button>
+        <button class="wf-tab" id="wfbtn-dashboard" data-wf="dashboard" type="button" role="tab" aria-controls="wf-dashboard" aria-selected="false" tabindex="-1">3. Dashboard (Chart)</button>
+        <button class="wf-tab" id="wfbtn-catalog" data-wf="catalog" type="button" role="tab" aria-controls="wf-catalog" aria-selected="false" tabindex="-1">4a. Katalog &amp; Compare</button>
+        <button class="wf-tab" id="wfbtn-wallet" data-wf="wallet" type="button" role="tab" aria-controls="wf-wallet" aria-selected="false" tabindex="-1">4b. Wallet &amp; Voucher</button>
+        <button class="wf-tab" id="wfbtn-profile" data-wf="profile" type="button" role="tab" aria-controls="wf-profile" aria-selected="false" tabindex="-1">5. Profile &amp; Keluarga</button>
+        <button class="wf-tab" id="wfbtn-buysim" data-wf="buysim" type="button" role="tab" aria-controls="wf-buysim" aria-selected="false" tabindex="-1">6. Beli Kartu (6 Tahap)</button>
+      </div>
+
+      <!-- WF 1: Register -->
+      <div class="wf-panel active" id="wf-register" role="tabpanel" aria-labelledby="wfbtn-register" tabindex="0">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <div class="url-pill">portal.telco.id/register</div>
+            <span class="pill pill-blue">AuthLayout</span>
+          </div>
+          <div class="wf-body">
+            <div class="grid-2">
+              <div class="card" style="box-shadow:none;">
+                <span class="pill pill-indigo">Organism: RegisterForm</span>
+                <h3 style="margin-top:8px;">Daftar Akun Portal</h3>
+                <div style="margin-bottom:10px;">
+                  <label class="wf-label">Nomor HP (MSISDN)</label>
+                  <input class="wf-input" value="0812-3456-7890" readonly />
+                  <small style="color:var(--emerald);">✓ Valid Zod regex nomor Indonesia</small>
+                </div>
+                <div style="margin-bottom:10px;">
+                  <label class="wf-label">Password</label>
+                  <input class="wf-input" type="password" value="Telco!2026" readonly />
+                  <small style="color:var(--text-muted);">Min. 8 karakter, huruf besar, angka &amp; simbol (hanya di memori RHF)</small>
+                </div>
+                <button class="btn btn-primary" type="button" style="width:100%; justify-content:center;">Kirim Kode OTP</button>
+              </div>
+              <div class="card" style="box-shadow:none;">
+                <span class="pill pill-teal">Organism: OtpVerificationPanel</span>
+                <h3 style="margin-top:8px;">Verifikasi OTP (6 Digit)</h3>
+                <p style="font-size:13px; color:var(--text-secondary);">Molecule: <code>OtpInputGroup</code> + countdown resend 60 detik.</p>
+                <div class="otp-row" style="margin:14px 0;">
+                  <div class="otp-box">4</div>
+                  <div class="otp-box">8</div>
+                  <div class="otp-box">2</div>
+                  <div class="otp-box">9</div>
+                  <div class="otp-box">·</div>
+                  <div class="otp-box">·</div>
+                </div>
+                <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">Kirim ulang tersedia dalam <strong>00:42</strong> · Kode OTP tidak disimpan di storage.</div>
+                <button class="btn" type="button" style="width:100%; justify-content:center;">Verifikasi &amp; Lanjut Login →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WF 2: Login -->
+      <div class="wf-panel" id="wf-login" role="tabpanel" aria-labelledby="wfbtn-login" tabindex="0" hidden>
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <div class="url-pill">portal.telco.id/login</div>
+            <span class="pill pill-blue">AuthLayout</span>
+          </div>
+          <div class="wf-body" style="max-width:480px; margin:0 auto;">
+            <div class="card" style="box-shadow:none;">
+              <span class="pill pill-indigo">Organism: LoginForm</span>
+              <h3 style="margin-top:8px;">Masuk ke Akun Telco</h3>
+              <div class="btn-group" style="width:100%; margin-bottom:14px;" id="loginModeSwitch">
+                <button class="active" data-mode="pwd" type="button" style="flex:1;">Password</button>
+                <button data-mode="otp" type="button" style="flex:1;">Login OTP</button>
+              </div>
+              <div style="margin-bottom:10px;">
+                <label class="wf-label">Nomor HP</label>
+                <input class="wf-input" value="0812-3456-7890" readonly />
+              </div>
+              <div id="loginPwdField" style="margin-bottom:14px;">
+                <label class="wf-label">Password</label>
+                <input class="wf-input" type="password" value="••••••••••" readonly />
+              </div>
+              <div id="loginOtpField" style="display:none; margin-bottom:14px;">
+                <label class="wf-label">Kode OTP 6 Digit</label>
+                <div class="otp-row">
+                  <div class="otp-box">7</div><div class="otp-box">1</div><div class="otp-box">5</div>
+                  <div class="otp-box">0</div><div class="otp-box">3</div><div class="otp-box">9</div>
+                </div>
+              </div>
+              <button class="btn btn-primary" type="button" style="width:100%; justify-content:center;">Masuk → Dashboard (Protected)</button>
+              <p style="font-size:12px; color:var(--text-muted); margin:12px 0 0; text-align:center;">
+                Jika belum login dan membuka <code>/dashboard</code>, <code>ProtectedRoute</code> otomatis redirect ke <code>/login</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WF 3: Dashboard -->
+      <div class="wf-panel" id="wf-dashboard" role="tabpanel" aria-labelledby="wfbtn-dashboard" tabindex="0" hidden>
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <div class="url-pill">portal.telco.id/dashboard</div>
+            <span class="pill pill-emerald">Protected · DashboardLayout</span>
+          </div>
+          <div class="wf-body">
+            <div class="toolbar" style="margin-bottom:14px;">
+              <div>
+                <span class="pill pill-teal">Organism: MsisdnSwitcher</span>
+                <div style="margin-top:6px;">
+                  <select id="msisdnSelect" class="wf-input" style="width:auto; min-width:230px; font-weight:600;">
+                    <option value="utama">0812-3456-7890 (Utama · Pascabayar)</option>
+                    <option value="kedua">0813-9988-1122 (Kerja · Prabayar)</option>
+                    <option value="tablet">0852-4411-0099 (Tablet · Data Only)</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn btn-sm" id="simulateSkeletonBtn" type="button">⟳ Simulasi Skeleton Loading</button>
+            </div>
+
+            <div id="dashSkeleton" style="display:none;">
+              <div class="grid-3">
+                <div class="card" style="box-shadow:none;"><div class="skeleton" style="width:45%; margin-bottom:10px;"></div><div class="skeleton" style="height:28px; width:70%;"></div></div>
+                <div class="card" style="box-shadow:none;"><div class="skeleton" style="width:45%; margin-bottom:10px;"></div><div class="skeleton" style="height:28px; width:70%;"></div></div>
+                <div class="card" style="box-shadow:none;"><div class="skeleton" style="width:45%; margin-bottom:10px;"></div><div class="skeleton" style="height:28px; width:70%;"></div></div>
+              </div>
+              <div class="card" style="box-shadow:none; margin-top:14px;"><div class="skeleton" style="height:140px; width:100%;"></div></div>
+            </div>
+
+            <div id="dashContent">
+              <div class="grid-3">
+                <div class="card" style="box-shadow:none;">
+                  <div style="font-size:12px; color:var(--text-muted); font-weight:600;">SISA KUOTA UTAMA</div>
+                  <div style="font-size:24px; font-weight:800; color:var(--primary);" id="dashQuota">42.5 GB</div>
+                  <div style="font-size:12px; color:var(--text-secondary);" id="dashQuotaSub">dari 60 GB · aktif 18 hari</div>
+                </div>
+                <div class="card" style="box-shadow:none;">
+                  <div style="font-size:12px; color:var(--text-muted); font-weight:600;">SALDO DOMPET PULSA</div>
+                  <div style="font-size:24px; font-weight:800; color:var(--teal);" id="dashBalance">Rp 125.000</div>
+                  <div style="font-size:12px; color:var(--text-secondary);">Tag cache: <code>'Balance'</code></div>
+                </div>
+                <div class="card" style="box-shadow:none;">
+                  <div style="font-size:12px; color:var(--text-muted); font-weight:600;">PAKET AKTIF</div>
+                  <div style="font-size:18px; font-weight:800;" id="dashPlan">Super Stream 60GB</div>
+                  <div style="font-size:12px; color:var(--emerald);">● Auto-renewal aktif</div>
+                </div>
+              </div>
+
+              <div class="card" style="box-shadow:none; margin-top:14px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <strong>Grafik Pemakaian Data 7 Hari Terakhir (GB)</strong>
+                  <span class="pill pill-blue">Organism: UsageChartPanel</span>
+                </div>
+                <div id="usageChartWrap"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WF 4a: Catalog -->
+      <div class="wf-panel" id="wf-catalog" role="tabpanel" aria-labelledby="wfbtn-catalog" tabindex="0" hidden>
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <div class="url-pill">portal.telco.id/packages</div>
+            <span class="pill pill-emerald">Protected · compareSlice</span>
+          </div>
+          <div class="wf-body">
+            <div class="grid-3" id="catalogMock"></div>
+            <div class="card" style="box-shadow:none; margin-top:14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>Tabel Perbandingan Paket (<code>ComparisonTable</code>)</strong>
+                <span class="pill pill-indigo" id="compareCount" aria-live="polite">2 paket dipilih</span>
+              </div>
+              <p style="font-size:12.5px; color:var(--text-secondary); margin:6px 0 0;">
+                Klik tombol <em>★ Simpan</em> pada kartu paket untuk menguji pola <strong>Optimistic Update</strong> (state langsung berubah sebelum respons server kembali).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WF 4b: Wallet & Voucher -->
+      <div class="wf-panel" id="wf-wallet" role="tabpanel" aria-labelledby="wfbtn-wallet" tabindex="0" hidden>
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <div class="url-pill">portal.telco.id/wallet &amp; /voucher</div>
+            <span class="pill pill-emerald">Protected</span>
+          </div>
+          <div class="wf-body">
+            <div class="grid-2">
+              <div class="card" style="box-shadow:none;">
+                <span class="pill pill-teal">Dompet Pulsa &amp; Checkout</span>
+                <h3 style="margin-top:8px;">Pilih Metode Pembayaran</h3>
+                <div class="grid-3" id="walletPayMethods" style="grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px;">
+                  <div class="pay-method selected" data-pay="qris">QRIS</div>
+                  <div class="pay-method" data-pay="va">Bank VA</div>
+                  <div class="pay-method" data-pay="cc">Kartu Kredit</div>
+                </div>
+                <div id="payInfoBox" aria-live="polite" style="padding:12px; background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; font-size:13px;">
+                  <strong>QRIS Instan:</strong> Generate QR dinamis dari backend (tanpa menyimpan data sensitif di client).
+                </div>
+              </div>
+              <div class="card" style="box-shadow:none;">
+                <span class="pill pill-amber">Redeem Voucher</span>
+                <h3 style="margin-top:8px;">Tukar Kode Voucher</h3>
+                <label class="wf-label">Kode Voucher (12–16 karakter)</label>
+                <div style="display:flex; gap:8px; margin-bottom:8px;">
+                  <input class="wf-input" id="mockVoucherInput" value="TELCO2026EXTRA" />
+                  <button class="btn btn-primary" id="mockRedeemBtn" type="button">Redeem</button>
+                </div>
+                <div id="mockVoucherMsg" aria-live="polite" style="font-size:12.5px; color:var(--text-muted);">
+                  Saat sukses → <code>invalidatesTags: ['Balance', 'Quota', 'Transactions']</code>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WF 5: Profile -->
+      <div class="wf-panel" id="wf-profile" role="tabpanel" aria-labelledby="wfbtn-profile" tabindex="0" hidden>
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <div class="url-pill">portal.telco.id/profile</div>
+            <span class="pill pill-emerald">Protected · Family Quota</span>
+          </div>
+          <div class="wf-body">
+            <div class="grid-2">
+              <div class="card" style="box-shadow:none;">
+                <span class="pill pill-blue">Organism: ProfileForm</span>
+                <h3 style="margin-top:8px;">Data Pelanggan</h3>
+                <div style="margin-bottom:8px;"><label class="wf-label">Nama Lengkap</label><input class="wf-input" value="Budi Santoso" readonly /></div>
+                <div style="margin-bottom:8px;"><label class="wf-label">Email</label><input class="wf-input" value="budi.santoso@example.com" readonly /></div>
+                <div><label class="wf-label">Status Verifikasi NIK</label><span class="pill pill-emerald">✓ Terverifikasi (NIK dimasking: ••••••••••••1234)</span></div>
+              </div>
+              <div class="card" style="box-shadow:none;">
+                <span class="pill pill-teal">Organism: FamilyQuotaManager</span>
+                <h3 style="margin-top:8px;">Kuota Keluarga (Shared 100 GB)</h3>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Anggota</th><th>MSISDN</th><th>Alokasi</th></tr></thead>
+                    <tbody>
+                      <tr><td>Ayah (Admin)</td><td><code>0812-3456-7890</code></td><td>45 GB</td></tr>
+                      <tr><td>Ibu</td><td><code>0812-8877-6655</code></td><td>30 GB</td></tr>
+                      <tr><td>Anak</td><td><code>0857-1122-3344</code></td><td>25 GB</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WF 6: Buy SIM 6 Steps -->
+      <div class="wf-panel" id="wf-buysim" role="tabpanel" aria-labelledby="wfbtn-buysim" tabindex="0" hidden>
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <div class="url-pill">portal.telco.id/buy-sim</div>
+            <span class="pill pill-amber">Tahap Akhir · CheckoutWizardLayout</span>
+          </div>
+          <div class="wf-body">
+            <div class="wizard-steps" id="simWizardSteps"></div>
+            <div class="card" style="box-shadow:none;" id="simWizardBody" aria-live="polite"></div>
+            <div style="display:flex; justify-content:space-between; margin-top:14px;">
+              <button class="btn" id="wizPrev" type="button">← Sebelumnya</button>
+              <button class="btn btn-primary" id="wizNext" type="button">Tahap Berikutnya →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: CONTOH KODE & AUDIT ==================== -->
+    <section class="tab-panel" id="tab-code" role="tabpanel" aria-labelledby="tabbtn-code" tabindex="0" hidden>
+      <div class="section-header">
+        <h2>Contoh Kode Siap Pakai &amp; Checklist Audit Keamanan</h2>
+        <p>Cuplikan inti yang dipakai sebagai standar implementasi selama 2 hari bootcamp.</p>
+      </div>
+
+      <div id="codeSnippetsContainer"></div>
+
+      <div class="card">
+        <h3>Checklist Audit Keamanan Data Sensitif (Tahap Akhir)</h3>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table>
+            <thead>
+              <tr><th>Data Sensitif</th><th>Boleh di Redux Persist / LocalStorage?</th><th>Penanganan Benar</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Password &amp; OTP</td><td><span class="pill pill-rose">✗ Dilarang</span></td><td>Hanya di memori RHF; reset field segera setelah mutasi API selesai.</td></tr>
+              <tr><td>Nomor Kartu Kredit &amp; CVV</td><td><span class="pill pill-rose">✗ Dilarang</span></td><td>Kirim langsung lewat SDK/tokenisasi payment gateway (HTTPS).</td></tr>
+              <tr><td>NIK &amp; Nomor KK</td><td><span class="pill pill-rose">✗ Dilarang</span></td><td>Jangan log ke console, jangan simpan di <code>orderDraftSlice</code>; tampilkan masked di Profile.</td></tr>
+              <tr><td>Access Token / Session</td><td><span class="pill pill-amber">Hindari localStorage</span></td><td>Gunakan <code>HttpOnly; Secure; SameSite</code> Cookie lewat <code>credentials: 'include'</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Roadmap Bootcamp Frontend — Portal Telco Self-Care (v2.4) · Urutan: Landing → Register → Login/Logout → Dashboard → Fitur/Beli Paket → Profile → Beli Kartu · Diperbarui 2026
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+  <script>
+    (function () {
+      const STORAGE_THEME = 'telco_roadmap_v2_theme';
+
+      // ---------- 1. THEME ----------
+      const themeBtn = document.getElementById('themeToggle');
+      function applyTheme(dark) {
+        document.documentElement.classList.toggle('dark', dark);
+        themeBtn.textContent = dark ? '☀ Light Mode' : 'Mode gelap';
+      }
+      applyTheme(localStorage.getItem(STORAGE_THEME) === 'dark');
+      themeBtn.addEventListener('click', () => {
+        const next = !document.documentElement.classList.contains('dark');
+        applyTheme(next);
+        localStorage.setItem(STORAGE_THEME, next ? 'dark' : 'light');
+      });
+
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+      // ---------- 1b. DISCLOSURE VISUAL DI TABEL PERBANDINGAN ----------
+      document.querySelectorAll('.row-disclosure').forEach((btn) => {
+        const panel = document.getElementById(btn.getAttribute('aria-controls'));
+        btn.addEventListener('click', () => {
+          const open = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!open));
+          panel.hidden = open;
+        });
+      });
+
+      // ---------- 2. MAIN TABS ----------
+      const tabBtns = document.querySelectorAll('#mainTabs .tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          tabBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          tabPanels.forEach((p) => p.classList.toggle('active', p.id === 'tab-' + target));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // ---------- 3. TECH STACK ----------
+      const techStack = [
+        { name: 'React', cat: 'UI Library', pill: 'pill-blue', desc: 'Membangun antarmuka berbasis komponen modular & Atomic Design di seluruh portal.', url: 'https://react.dev', label: 'react.dev' },
+        { name: 'Vite', cat: 'Build Tool', pill: 'pill-indigo', desc: 'Dev server super cepat dengan HMR serta bundling production yang optimal.', url: 'https://vite.dev', label: 'vite.dev' },
+        { name: 'TypeScript', cat: 'Language', pill: 'pill-blue', desc: 'Static typing untuk kontrak respons API, props komponen, dan state Redux.', url: 'https://www.typescriptlang.org/docs/', label: 'typescriptlang.org/docs' },
+        { name: 'Tailwind CSS', cat: 'Styling', pill: 'pill-teal', desc: 'Utility-first CSS untuk styling cepat & konsisten pada setiap atom dan molekul.', url: 'https://tailwindcss.com/docs', label: 'tailwindcss.com/docs' },
+        { name: 'Redux Toolkit (RTK)', cat: 'Client State', pill: 'pill-indigo', desc: 'Manajemen state global terpusat: status autentikasi, MSISDN aktif, daftar banding paket.', url: 'https://redux-toolkit.js.org', label: 'redux-toolkit.js.org' },
+        { name: 'RTK Query', cat: 'Data Fetching', pill: 'pill-indigo', desc: 'Fetching, caching otomatis, invalidasi tag, loading/error state & Optimistic Update.', url: 'https://redux-toolkit.js.org/rtk-query/overview', label: 'rtk-query/overview' },
+        { name: 'React Router', cat: 'Routing', pill: 'pill-amber', desc: 'Page routing di sisi SPA, nested layout, lazy loading halaman, dan ProtectedRoute.', url: 'https://reactrouter.com', label: 'reactrouter.com' },
+        { name: 'React Hook Form', cat: 'Form State', pill: 'pill-teal', desc: 'Pengelolaan form berkinerja tinggi untuk Register, Login, OTP, Voucher, Profile & SIM.', url: 'https://react-hook-form.com', label: 'react-hook-form.com' },
+        { name: 'Zod', cat: 'Validation', pill: 'pill-rose', desc: 'Validasi skema input (nomor HP, password, OTP, voucher, alamat, NIK) terintegrasi TS.', url: 'https://zod.dev', label: 'zod.dev' },
+        { name: 'Recharts', cat: 'Visualization', pill: 'pill-emerald', desc: 'Visualisasi grafik pemakaian kuota harian & ringkasan data pada Dashboard.', url: 'https://recharts.org', label: 'recharts.org' }
+      ];
+
+      document.getElementById('techGrid').innerHTML = techStack.map((t) => `
+        <div class="tech-card">
+          <div>
+            <div class="tech-head">
+              <div class="tech-name">${t.name}</div>
+              <span class="pill ${t.pill}">${t.cat}</span>
+            </div>
+            <p class="tech-desc" style="margin-top:8px;">${t.desc}</p>
+          </div>
+          <a class="tech-link" href="${t.url}" target="_blank" rel="noopener noreferrer">
+            <span>Dokumentasi: ${t.label}</span><span>↗</span>
+          </a>
+        </div>
+      `).join('');
+
+      // ---------- 4. FOLDER TREE ----------
+      const folderData = {
+        name: 'src/',
+        comment: 'Root source Portal Telco Self-Care',
+        children: [
+          {
+            name: 'app/', comment: 'Konfigurasi inti Redux Store & Base API',
+            children: [
+              { name: 'store.ts', comment: 'configureStore (reducers + baseApi.middleware)' },
+              { name: 'hooks.ts', comment: 'Typed hooks: useAppDispatch, useAppSelector' },
+              { name: 'baseApi.ts', comment: 'createApi + fetchBaseQuery + daftar tagTypes' }
+            ]
+          },
+          {
+            name: 'components/', comment: 'Shared Atomic UI (tanpa logika bisnis)',
+            children: [
+              { name: 'atoms/', comment: 'Button, Input, Label, Badge, Spinner, Icon, SkeletonBar' },
+              { name: 'molecules/', comment: 'FormField, OtpInputGroup, StatCard, SearchBar, Modal' },
+              { name: 'organisms/', comment: 'Navbar, Sidebar, ConfirmDialog, DataTable' },
+              { name: 'templates/', comment: 'AuthLayout, DashboardLayout, CheckoutWizardLayout' }
+            ]
+          },
+          {
+            name: 'features/', comment: 'Modul bisnis sesuai urutan pengembangan',
+            children: [
+              {
+                name: 'auth/', comment: '1–2. Register, Login & OTP',
+                children: [
+                  { name: 'api/authApi.ts', comment: 'injectEndpoints: register, verifyOtp, login' },
+                  { name: 'slices/authSlice.ts', comment: 'Client state: isAuthenticated, activeMsisdn' },
+                  { name: 'schemas/authSchema.ts', comment: 'Skema Zod: register, login, otp' },
+                  { name: 'components/', comment: 'RegisterForm, LoginForm, OtpVerificationPanel' }
+                ]
+              },
+              {
+                name: 'dashboard/', comment: '3. Grafik pemakaian & multi-MSISDN',
+                children: [
+                  { name: 'api/dashboardApi.ts', comment: 'getUsageSummary, getMsisdnList' },
+                  { name: 'components/', comment: 'UsageChartPanel, MsisdnSwitcher' }
+                ]
+              },
+              {
+                name: 'packages/', comment: '4a. Katalog, Compare & Optimistic Update',
+                children: [
+                  { name: 'api/packagesApi.ts', comment: 'getPackages, toggleFavorite (onQueryStarted)' },
+                  { name: 'slices/compareSlice.ts', comment: 'Daftar ID paket yg dibandingkan' },
+                  { name: 'components/', comment: 'PackageCard, ComparisonTable' }
+                ]
+              },
+              {
+                name: 'wallet/', comment: '4b. Dompet pulsa, checkout QRIS/VA/CC & riwayat',
+                children: [
+                  { name: 'api/walletApi.ts', comment: 'getBalance, getTransactions, createPayment' },
+                  { name: 'components/', comment: 'WalletBalanceCard, PaymentMethodPicker, HistoryList' }
+                ]
+              },
+              {
+                name: 'voucher/', comment: '4c. Redeem voucher',
+                children: [
+                  { name: 'api/voucherApi.ts', comment: 'invalidatesTags: Balance, Quota, Transactions' },
+                  { name: 'schemas/voucherSchema.ts', comment: 'Validasi kode voucher' },
+                  { name: 'components/', comment: 'RedeemVoucherForm' }
+                ]
+              },
+              {
+                name: 'profile/', comment: '5. Profil pelanggan & kuota keluarga',
+                children: [
+                  { name: 'api/profileApi.ts', comment: 'getProfile, updateProfile, manageFamilyQuota' },
+                  { name: 'components/', comment: 'ProfileForm, FamilyQuotaManager' }
+                ]
+              },
+              {
+                name: 'sim-purchase/', comment: '6. Tahap akhir: Beli Kartu, resi & aktivasi NIK',
+                children: [
+                  { name: 'api/simApi.ts', comment: 'getNumbers, createOrder, trackShipment, activateNik' },
+                  { name: 'slices/orderDraftSlice.ts', comment: 'Draft non-sensitif (JANGAN simpan NIK/KK/CVV)' },
+                  { name: 'schemas/simSchema.ts', comment: 'Validasi alamat & NIK/KK 16 digit' },
+                  { name: 'components/', comment: 'SimTypeSelector, AddressManager, DeliveryTracker, NikActivationForm' }
+                ]
+              }
+            ]
+          },
+          {
+            name: 'pages/', comment: 'Level Pages (Template + Features + Route)',
+            children: [
+              { name: 'RegisterPage.tsx', comment: '' },
+              { name: 'LoginPage.tsx', comment: '' },
+              { name: 'DashboardPage.tsx', comment: '' },
+              { name: 'PackageCatalogPage.tsx', comment: '' },
+              { name: 'WalletPage.tsx', comment: '' },
+              { name: 'RedeemVoucherPage.tsx', comment: '' },
+              { name: 'ProfilePage.tsx', comment: '' },
+              { name: 'BuySimWizardPage.tsx', comment: '' }
+            ]
+          },
+          {
+            name: 'routes/', comment: 'Konfigurasi React Router',
+            children: [
+              { name: 'AppRouter.tsx', comment: 'Lazy-loaded routes' },
+              { name: 'ProtectedRoute.tsx', comment: 'Guard cek status authSlice' }
+            ]
+          },
+          { name: 'utils/', comment: 'Formatter rupiah/kuota & tanggal' },
+          { name: 'constants/', comment: 'Konstanta non-rahasia & daftar path route' },
+          { name: 'main.tsx', comment: 'Entry point (<Provider store={store}>)' }
+        ]
+      };
+
+      function buildTreeHtml(node, isRoot = false) {
+        const commentHtml = node.comment ? `<span class="tree-comment">// ${node.comment}</span>` : '';
+        if (!node.children) {
+          return `<div class="tree-node"><span class="tree-file">📄 ${node.name}</span>${commentHtml}</div>`;
+        }
+        const childrenHtml = node.children.map((c) => buildTreeHtml(c)).join('');
+        return `
+          <div class="${isRoot ? 'tree-root' : 'tree-node'}">
+            <span class="tree-toggle"><span class="tree-caret">▼</span>📁 ${node.name}</span>${commentHtml}
+            <div class="tree-children">${childrenHtml}</div>
+          </div>
+        `;
+      }
+
+      const treeEl = document.getElementById('folderTree');
+      treeEl.innerHTML = buildTreeHtml(folderData, true);
+      treeEl.addEventListener('click', (e) => {
+        const toggle = e.target.closest('.tree-toggle');
+        if (!toggle) return;
+        toggle.classList.toggle('closed');
+        const next = toggle.parentElement.querySelector(':scope > .tree-children');
+        if (next) next.classList.toggle('collapsed');
+      });
+      document.getElementById('expandAllBtn').addEventListener('click', () => {
+        treeEl.querySelectorAll('.tree-toggle').forEach((t) => t.classList.remove('closed'));
+        treeEl.querySelectorAll('.tree-children').forEach((c) => c.classList.remove('collapsed'));
+      });
+      document.getElementById('collapseAllBtn').addEventListener('click', () => {
+        treeEl.querySelectorAll('.tree-toggle').forEach((t, idx) => { if (idx > 0) t.classList.add('closed'); });
+        treeEl.querySelectorAll('.tree-children').forEach((c, idx) => { if (idx > 0) c.classList.add('collapsed'); });
+      });
+
+      // ---------- 5. WIREFRAMES ----------
+      document.querySelectorAll('#wfTabs .wf-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.wf;
+          document.querySelectorAll('#wfTabs .wf-tab').forEach((b) => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.wf-panel').forEach((p) => p.classList.toggle('active', p.id === 'wf-' + target));
+        });
+      });
+
+      // Login mode toggle
+      document.querySelectorAll('#loginModeSwitch button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#loginModeSwitch button').forEach((b) => b.classList.toggle('active', b === btn));
+          const isOtp = btn.dataset.mode === 'otp';
+          document.getElementById('loginPwdField').style.display = isOtp ? 'none' : 'block';
+          document.getElementById('loginOtpField').style.display = isOtp ? 'block' : 'none';
+        });
+      });
+
+      // Dashboard MSISDN switcher + SVG chart
+      const msisdnMock = {
+        utama: { quota: '42.5 GB', sub: 'dari 60 GB · aktif 18 hari', balance: 'Rp 125.000', plan: 'Super Stream 60GB', bars: [4.2, 6.1, 3.8, 5.5, 7.2, 4.9, 6.4] },
+        kedua: { quota: '18.2 GB', sub: 'dari 25 GB · aktif 9 hari', balance: 'Rp 50.000', plan: 'Work Combo 25GB', bars: [1.5, 2.8, 2.2, 3.1, 1.9, 0.8, 1.2] },
+        tablet: { quota: '88.0 GB', sub: 'dari 120 GB · aktif 24 hari', balance: 'Rp 10.000', plan: 'Max Data Tab 120GB', bars: [9.0, 11.4, 8.2, 12.1, 10.5, 13.0, 9.8] }
+      };
+
+      function renderUsageChart(bars) {
+        const days = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+        const max = Math.max(...bars, 1);
+        const w = 680, h = 150, padB = 26, padT = 18;
+        const barW = 52;
+        const gap = (w - 40 - barW * 7) / 6;
+        let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-height:190px; display:block;">`;
+        bars.forEach((v, i) => {
+          const bh = Math.max(8, ((v / max) * (h - padB - padT)));
+          const x = 20 + i * (barW + gap);
+          const y = h - padB - bh;
+          svg += `
+            <rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="6" fill="var(--primary)" opacity="0.88" />
+            <text x="${x + barW / 2}" y="${y - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">${v.toFixed(1)}</text>
+            <text x="${x + barW / 2}" y="${h - 8}" text-anchor="middle" font-size="11" fill="var(--text-muted)">${days[i]}</text>
+          `;
+        });
+        svg += `</svg>`;
+        document.getElementById('usageChartWrap').innerHTML = svg;
+      }
+
+      function updateDashboardMock(key) {
+        const d = msisdnMock[key];
+        document.getElementById('dashQuota').textContent = d.quota;
+        document.getElementById('dashQuotaSub').textContent = d.sub;
+        document.getElementById('dashBalance').textContent = d.balance;
+        document.getElementById('dashPlan').textContent = d.plan;
+        renderUsageChart(d.bars);
+      }
+      updateDashboardMock('utama');
+      document.getElementById('msisdnSelect').addEventListener('change', (e) => updateDashboardMock(e.target.value));
+      document.getElementById('simulateSkeletonBtn').addEventListener('click', () => {
+        document.getElementById('dashContent').style.display = 'none';
+        document.getElementById('dashSkeleton').style.display = 'block';
+        setTimeout(() => {
+          document.getElementById('dashSkeleton').style.display = 'none';
+          document.getElementById('dashContent').style.display = 'block';
+        }, 1050);
+      });
+
+      // Catalog Optimistic Toggle mock
+      const pkgs = [
+        { id: 1, name: 'Freedom Lite 20GB', price: 'Rp 55.000', fav: true, cmp: true },
+        { id: 2, name: 'Super Stream 60GB', price: 'Rp 115.000', fav: false, cmp: true },
+        { id: 3, name: 'Family Max 120GB', price: 'Rp 189.000', fav: false, cmp: false }
+      ];
+      function renderCatalogMock() {
+        document.getElementById('catalogMock').innerHTML = pkgs.map((p) => `
+          <div class="card" style="box-shadow:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:14.5px;">${p.name}</strong>
+              <button class="btn btn-sm" data-fav="${p.id}" type="button" style="${p.fav ? 'color:var(--amber); border-color:var(--amber);' : ''}">${p.fav ? '★ Favorit' : '☆ Simpan'}</button>
+            </div>
+            <div style="font-size:18px; font-weight:800; color:var(--primary); margin:8px 0;">${p.price}</div>
+            <label style="font-size:12.5px; color:var(--text-secondary); cursor:pointer;">
+              <input type="checkbox" data-cmp="${p.id}" ${p.cmp ? 'checked' : ''} /> Bandingkan paket
+            </label>
+          </div>
+        `).join('');
+        document.getElementById('compareCount').textContent = pkgs.filter((p) => p.cmp).length + ' paket dipilih';
+        document.querySelectorAll('[data-fav]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const p = pkgs.find((x) => x.id === Number(btn.dataset.fav));
+            if (p) { p.fav = !p.fav; renderCatalogMock(); }
+          });
+        });
+        document.querySelectorAll('[data-cmp]').forEach((chk) => {
+          chk.addEventListener('change', () => {
+            const p = pkgs.find((x) => x.id === Number(chk.dataset.cmp));
+            if (p) { p.cmp = chk.checked; renderCatalogMock(); }
+          });
+        });
+      }
+      renderCatalogMock();
+
+      // Wallet Pay Method + Voucher mock
+      const payInfo = {
+        qris: '<strong>QRIS Instan:</strong> Generate QR dinamis dari backend (tanpa menyimpan data sensitif di client).',
+        va: '<strong>Bank Virtual Account:</strong> Nomor VA otomatis terbit dengan batas waktu pembayaran 24 jam.',
+        cc: '<strong>Kartu Kredit (Tokenisasi):</strong> CVV & nomor kartu dikirim lewat gateway terenkripsi; dilarang disimpan di storage.'
+      };
+      document.querySelectorAll('#walletPayMethods .pay-method').forEach((el) => {
+        el.addEventListener('click', () => {
+          document.querySelectorAll('#walletPayMethods .pay-method').forEach((x) => x.classList.remove('selected'));
+          el.classList.add('selected');
+          document.getElementById('payInfoBox').innerHTML = payInfo[el.dataset.pay];
+        });
+      });
+      document.getElementById('mockRedeemBtn').addEventListener('click', () => {
+        const val = document.getElementById('mockVoucherInput').value.trim();
+        const msg = document.getElementById('mockVoucherMsg');
+        if (val.length < 8) {
+          msg.style.color = 'var(--rose)';
+          msg.textContent = '✗ Validasi Zod gagal: kode voucher minimal 8 karakter.';
+        } else {
+          msg.style.color = 'var(--emerald)';
+          msg.innerHTML = '✓ Voucher berhasil ditukar! Cache <code>Balance</code> &amp; <code>Quota</code> otomatis diperbarui.';
+        }
+      });
+
+      // SIM Purchase 6-Step Wizard mock
+      const wizardSteps = [
+        { title: '1. Tipe SIM', html: '<h3>Pilih Jenis Kartu Perdana</h3><p style="font-size:13.5px; color:var(--text-secondary);">Pilih <strong>Kartu Fisik</strong> (dikirim via kurir) atau <strong>eSIM</strong> (QR aktivasi ke email).</p><div class="grid-2"><div class="pay-method selected">📦 Kartu Fisik</div><div class="pay-method">📱 eSIM Digital</div></div>' },
+        { title: '2. Pilih Nomor', html: '<h3>Pilih Nomor &amp; Paket Awal</h3><div class="grid-3"><div class="pay-method selected">0812-7700-8811</div><div class="pay-method">0812-7700-9922</div><div class="pay-method">0813-5500-4433</div></div>' },
+        { title: '3. Alamat', html: '<h3>Alamat Pengiriman / Email eSIM</h3><div class="grid-2"><div><label class="wf-label">Penerima</label><input class="wf-input" value="Budi Santoso" readonly /></div><div><label class="wf-label">Alamat</label><input class="wf-input" value="Jl. Sudirman Kav. 10, Jakarta" readonly /></div></div>' },
+        { title: '4. Checkout', html: '<h3>Pembayaran (QRIS / Bank VA / Kartu Kredit)</h3><p style="font-size:13.5px; color:var(--text-secondary);">Total: <strong>Rp 35.000</strong> · Mengulang komponen <code>PaymentMethodPicker</code> dari modul Wallet.</p>' },
+        { title: '5. Lacak Resi', html: '<h3>Timeline Pengiriman Kartu</h3><p style="font-size:13.5px; color:var(--emerald);">● Pesanan Dibayar → ● Dikemas → <strong>● Dalam Pengiriman (Resi: JNE123456789)</strong> → ○ Diterima</p>' },
+        { title: '6. Aktivasi NIK', html: '<h3>Aktivasi Kartu (NIK &amp; Nomor KK)</h3><div class="callout warn" style="margin-top:0; margin-bottom:10px;"><strong>Perhatian Keamanan:</strong> Input NIK (16 digit) &amp; KK hanya berada di memori React Hook Form saat submit—tidak disimpan di localStorage / Redux Persist.</div><div class="grid-2"><div><label class="wf-label">NIK (16 Digit)</label><input class="wf-input" type="password" value="3174000000001234" readonly /></div><div><label class="wf-label">Nomor KK (16 Digit)</label><input class="wf-input" type="password" value="3174000000005678" readonly /></div></div>' }
+      ];
+      let currentWiz = 0;
+      function renderWizard() {
+        document.getElementById('simWizardSteps').innerHTML = wizardSteps.map((s, idx) => {
+          const cls = idx === currentWiz ? 'current' : (idx < currentWiz ? 'completed' : '');
+          return `<button type="button" class="wiz-pill ${cls}" data-wiz="${idx}">${s.title}</button>`;
+        }).join('');
+        document.getElementById('simWizardBody').innerHTML = wizardSteps[currentWiz].html;
+        document.getElementById('wizPrev').disabled = currentWiz === 0;
+        document.getElementById('wizNext').textContent = currentWiz === wizardSteps.length - 1 ? '✓ Selesai Demo' : 'Tahap Berikutnya →';
+        document.querySelectorAll('[data-wiz]').forEach((b) => {
+          b.addEventListener('click', () => { currentWiz = Number(b.dataset.wiz); renderWizard(); });
+        });
+      }
+      renderWizard();
+      document.getElementById('wizPrev').addEventListener('click', () => { if (currentWiz > 0) { currentWiz--; renderWizard(); } });
+      document.getElementById('wizNext').addEventListener('click', () => { if (currentWiz < wizardSteps.length - 1) { currentWiz++; renderWizard(); } });
+
+      // ---------- 6. CODE SNIPPETS ----------
+      const snippets = [
+        {
+          file: 'Setup project dengan CLI interaktif Vite',
+          lang: 'Terminal + Vite + React + TypeScript + Tailwind CSS',
+          code: `# Jalankan CLI interaktif resmi Vite.
+# Jangan tambahkan opsi template, supaya student memilih sendiri lewat prompt.
+npm create vite@latest
+
+# Jawab prompt yang muncul:
+# Project name: portal-telco-self-care
+# Select a framework: React
+# Select a variant: TypeScript
+# Use rolldown-vite (experimental)?: No        (bila ditanyakan)
+# Install with npm and start now?: No           (bila ditanyakan)
+#
+# Pilih No pada pertanyaan terakhir agar Tailwind dipasang dulu
+# sebelum dev server dijalankan.
+#
+# Catatan: ini template minimal resmi Vite yang dibuat student sendiri
+# lewat prompt CLI, bukan boilerplate atau starter custom dari pengajar.
+# Tailwind tidak ditanyakan oleh create-vite resmi, jadi dipasang terpisah.
+
+cd portal-telco-self-care
+npm install
+npm install tailwindcss @tailwindcss/vite
+
+# Tambahkan plugin Tailwind pada vite.config.ts.
+# File awal dari CLI sudah berisi plugin React, hasilnya seperti ini:
+#
+# import { defineConfig } from 'vite';
+# import react from '@vitejs/plugin-react';
+# import tailwindcss from '@tailwindcss/vite';
+#
+# export default defineConfig({
+#   plugins: [react(), tailwindcss()],
+# });
+
+# Tambahkan baris ini di bagian atas src/index.css:
+# @import "tailwindcss";
+
+# Jalankan dev server
+npm run dev`
+        },
+        {
+          file: 'src/app/baseApi.ts',
+          lang: 'TypeScript',
+          code: `import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+
+export const baseApi = createApi({
+  reducerPath: 'api',
+  baseQuery: fetchBaseQuery({
+    baseUrl: import.meta.env.VITE_API_BASE_URL,
+    credentials: 'include', // gunakan HttpOnly cookie untuk keamanan sesi
+  }),
+  tagTypes: ['Profile', 'Quota', 'Balance', 'Packages', 'Transactions', 'FamilyMembers', 'SimOrder'],
+  endpoints: () => ({}), // di-inject per modul di features/*/api/
+});`
+        },
+        {
+          file: 'src/app/store.ts',
+          lang: 'TypeScript',
+          code: `import { configureStore } from '@reduxjs/toolkit';
+import { baseApi } from './baseApi';
+import authReducer from '@/features/auth/slices/authSlice';
+import compareReducer from '@/features/packages/slices/compareSlice';
+
+export const store = configureStore({
+  reducer: {
+    [baseApi.reducerPath]: baseApi.reducer,
+    auth: authReducer,
+    compare: compareReducer,
+  },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(baseApi.middleware),
+});
+
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;`
+        },
+        {
+          file: 'src/features/voucher/api/voucherApi.ts',
+          lang: 'TypeScript',
+          code: `import { baseApi } from '@/app/baseApi';
+
+export const voucherApi = baseApi.injectEndpoints({
+  endpoints: (builder) => ({
+    redeemVoucher: builder.mutation<{ message: string }, { code: string; msisdn: string }>({
+      query: (body) => ({
+        url: '/vouchers/redeem',
+        method: 'POST',
+        body,
+      }),
+      // Dashboard kuota & dompet pulsa otomatis refetch
+      invalidatesTags: ['Balance', 'Quota', 'Transactions'],
+    }),
+  }),
+});
+
+export const { useRedeemVoucherMutation } = voucherApi;`
+        },
+        {
+          file: 'src/features/packages/api/packagesApi.ts (Optimistic Update)',
+          lang: 'TypeScript',
+          code: `import { baseApi } from '@/app/baseApi';
+
+export const packagesApi = baseApi.injectEndpoints({
+  endpoints: (builder) => ({
+    getPackages: builder.query<Array<{ id: string; name: string; isFavorite: boolean }>, void>({
+      query: () => '/packages',
+      providesTags: ['Packages'],
+    }),
+    toggleFavoritePackage: builder.mutation<void, string>({
+      query: (id) => ({ url: \`/packages/\${id}/favorite\`, method: 'PATCH' }),
+      async onQueryStarted(id, { dispatch, queryFulfilled }) {
+        const patch = dispatch(
+          packagesApi.util.updateQueryData('getPackages', undefined, (draft) => {
+            const target = draft.find((p) => p.id === id);
+            if (target) target.isFavorite = !target.isFavorite;
+          })
+        );
+        try {
+          await queryFulfilled;
+        } catch {
+          patch.undo(); // rollback otomatis jika server gagal
+        }
+      },
+    }),
+  }),
+});`
+        },
+        {
+          file: 'src/features/auth/schemas/authSchema.ts',
+          lang: 'TypeScript (Zod)',
+          code: `// authSchema.ts
+import { z } from 'zod';
+
+export const registerSchema = z.object({
+  msisdn: z.string().regex(/^08\\d{8,12}$/, 'Nomor HP Indonesia tidak valid'),
+  password: z.string()
+    .min(8, 'Minimal 8 karakter')
+    .regex(/[A-Z]/, 'Wajib mengandung huruf besar')
+    .regex(/[0-9]/, 'Wajib mengandung angka'),
+});
+`
+        },
+        {
+          file: 'src/routes/ProtectedRoute.tsx',
+          lang: 'TSX',
+          code: `import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import { useAppSelector } from '@/app/hooks';
+
+export function ProtectedRoute() {
+  const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
+  const location = useLocation();
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+
+  return <Outlet />;
+}`
+        }
+      ];
+
+      function escapeHtml(str) {
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function snippetLanguage(snippet) {
+        const label = `${snippet.file} ${snippet.lang}`.toLowerCase();
+        if (label.includes('terminal') || label.includes('cli')) return 'bash';
+        if (label.includes('.css') || label.includes('tailwind css')) return 'css';
+        if (label.includes('.json')) return 'json';
+        if (label.includes('.html')) return 'xml';
+        if (label.includes('javascript')) return 'javascript';
+        return 'typescript';
+      }
+
+      document.getElementById('codeSnippetsContainer').innerHTML = snippets.map((s, idx) => `
+        <div class="code-card">
+          <div class="code-head">
+            <span>${s.file} · <em style="opacity:0.75;">${s.lang}</em></span>
+            <button class="copy-btn" data-copy="${idx}" type="button">Copy</button>
+          </div>
+          <pre><code class="language-${snippetLanguage(s)}">${escapeHtml(s.code)}</code></pre>
+        </div>
+      `).join('');
+
+      if (window.hljs && typeof window.hljs.highlightElement === 'function') {
+        document.querySelectorAll('#codeSnippetsContainer pre code').forEach((block) => {
+          window.hljs.highlightElement(block);
+        });
+      }
+
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const code = snippets[Number(btn.dataset.copy)].code;
+          navigator.clipboard?.writeText(code).then(() => {
+            btn.textContent = '✓ Tersalin';
+            setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
+          }).catch(() => {
+            btn.textContent = 'Gagal copy';
+            setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
+          });
+        });
+      });
+
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var live = document.createElement('p');
+      live.className = 'sr-only'; live.setAttribute('role', 'status'); live.setAttribute('aria-live', 'polite');
+      document.body.appendChild(live);
+      function announce(message) { live.textContent = ''; window.setTimeout(function () { live.textContent = message; }, 30); }
+      function syncTabs(buttons, panels, key, prefix) {
+        buttons.forEach(function (button) {
+          var selected = button.classList.contains('active');
+          button.setAttribute('aria-selected', String(selected));
+          button.tabIndex = selected ? 0 : -1;
+        });
+        panels.forEach(function (panel) { panel.hidden = !panel.classList.contains('active'); });
+      }
+      function setupTabs(containerId, buttonSelector, panelSelector, dataKey, prefix, useHash) {
+        var buttons = Array.prototype.slice.call(document.querySelectorAll(buttonSelector));
+        var panels = Array.prototype.slice.call(document.querySelectorAll(panelSelector));
+        function sync() { syncTabs(buttons, panels, dataKey, prefix); }
+        buttons.forEach(function (button, index) {
+          button.addEventListener('click', function () {
+            window.setTimeout(function () {
+              sync();
+              if (useHash) {
+                var value = button.dataset[dataKey];
+                if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + value);
+                announce('Bagian ' + button.textContent.trim() + ' dibuka.');
+              }
+            }, 0);
+          });
+          button.addEventListener('keydown', function (event) {
+            var next = null;
+            if (event.key === 'ArrowRight') next = buttons[(index + 1) % buttons.length];
+            if (event.key === 'ArrowLeft') next = buttons[(index - 1 + buttons.length) % buttons.length];
+            if (event.key === 'Home') next = buttons[0];
+            if (event.key === 'End') next = buttons[buttons.length - 1];
+            if (next) { event.preventDefault(); next.focus(); next.click(); }
+          });
+        });
+        sync();
+        return { buttons: buttons, sync: sync };
+      }
+      var mainTabs = setupTabs('mainTabs', '#mainTabs .tab-btn', '.tab-panel', 'tab', 'tab-', true);
+      setupTabs('wfTabs', '#wfTabs .wf-tab', '.wf-panel', 'wf', 'wf-', false);
+      function openHash() {
+        var value = window.location.hash.replace('#', '');
+        var button = mainTabs.buttons.filter(function (item) { return item.dataset.tab === value; })[0] || mainTabs.buttons[0];
+        if (button && !button.classList.contains('active')) button.click();
+      }
+      window.addEventListener('hashchange', openHash); openHash();
+
+      function syncPressed(selector) {
+        document.querySelectorAll(selector).forEach(function (button) {
+          button.setAttribute('aria-pressed', String(button.classList.contains('active') || button.classList.contains('selected')));
+        });
+      }
+      ['#loginModeSwitch button', '#walletPayMethods .pay-method'].forEach(function (selector) {
+        syncPressed(selector);
+        document.querySelectorAll(selector).forEach(function (button) {
+          button.addEventListener('click', function () { window.setTimeout(function () { syncPressed(selector); }, 0); });
+        });
+      });
+      document.querySelectorAll('.pay-method').forEach(function (item) {
+        if (item.tagName !== 'BUTTON') {
+          item.setAttribute('role', 'button'); item.tabIndex = 0;
+          item.setAttribute('aria-pressed', String(item.classList.contains('selected')));
+          item.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); item.click(); }
+          });
+          item.addEventListener('click', function () {
+            window.setTimeout(function () {
+              document.querySelectorAll('.pay-method').forEach(function (other) {
+                other.setAttribute('aria-pressed', String(other.classList.contains('selected')));
+              });
+            }, 0);
+          });
+        }
+      });
+
+      var themeButton = document.getElementById('themeToggle');
+      function syncTheme() {
+        var dark = document.documentElement.classList.contains('dark');
+        themeButton.textContent = dark ? 'Mode terang' : 'Mode gelap';
+        themeButton.setAttribute('aria-pressed', String(dark));
+        themeButton.setAttribute('aria-label', dark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap');
+      }
+      try {
+        if (!window.localStorage.getItem('telco_roadmap_v2_theme') && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (error) {}
+      syncTheme();
+      new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+      document.querySelectorAll('.wf-label').forEach(function (label, index) {
+        var field = label.parentElement ? label.parentElement.querySelector('input, select, textarea') : null;
+        if (!field) return;
+        if (!field.id) field.id = 'wireframe-field-' + (index + 1);
+        label.setAttribute('for', field.id);
+      });
+      var msisdn = document.getElementById('msisdnSelect');
+      if (msisdn && !msisdn.getAttribute('aria-label')) msisdn.setAttribute('aria-label', 'Pilih nomor MSISDN contoh');
+      document.querySelectorAll('.table-wrap').forEach(function (wrap, index) {
+        wrap.tabIndex = 0; wrap.setAttribute('role', 'region');
+        wrap.setAttribute('aria-label', 'Tabel materi ' + (index + 1) + ', dapat digeser horizontal');
+      });
+      document.querySelectorAll('a[target="_blank"]').forEach(function (link) { link.rel = 'noopener noreferrer'; });
+      document.querySelectorAll('.copy-btn').forEach(function (button) {
+        button.addEventListener('click', function () {
+          window.setTimeout(function () { announce(button.textContent.indexOf('Tersalin') !== -1 ? 'Kode tersalin.' : 'Kode gagal disalin.'); }, 80);
+        });
+      });
+      document.querySelectorAll('.tree-toggle').forEach(function (button) {
+        button.setAttribute('aria-expanded', 'true');
+        button.addEventListener('click', function () {
+          window.setTimeout(function () {
+            var children = button.parentElement ? button.parentElement.querySelector('.tree-children') : null;
+            if (children) button.setAttribute('aria-expanded', String(!children.classList.contains('collapsed')));
+          }, 0);
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
