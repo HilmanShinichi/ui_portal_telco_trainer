@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
 import avatarAccount from '@/assets/svg/illustrations/avatar-account.svg'
 import catalogWaveDesktop from '@/assets/svg/decorative/catalog-wave-desktop.svg'
 import catalogWaveMobile from '@/assets/svg/decorative/catalog-wave-mobile.svg'
@@ -184,6 +185,7 @@ function CatalogPerSectionLoading({
 
 export default function PackageCatalogPage() {
   const { t } = useTranslation()
+  const navigate = useNavigate()
   const dispatch = useAppDispatch()
   const activeMsisdn = useAppSelector((state) => state.auth.activeMsisdn)
   const compareIds = useAppSelector((state) => state.compare.ids)
@@ -194,23 +196,30 @@ export default function PackageCatalogPage() {
   const [toggleFavorite] = useToggleFavoritePackageMutation()
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethodId | null>(null)
-  const [buyPackageId, setBuyPackageId] = useState<string | null>(null)
 
   const all = useMemo(() => data ?? [], [data])
 
+  const activePackageIds = useMemo(
+    () => new Set((usage?.activePackages ?? []).map((item) => item.packageId)),
+    [usage],
+  )
+
+  /** Paket featured = paket aktif terakhir yang dibeli; fallback cocokkan dari teks plan lama. */
   const activePackageId = useMemo(() => {
+    const activePackages = usage?.activePackages ?? []
+    const lastActive = activePackages[activePackages.length - 1]
+    if (lastActive && all.some((pkg) => pkg.id === lastActive.packageId)) {
+      return lastActive.packageId
+    }
     if (!usage) return null
     const plan = usage.plan.toLowerCase()
-    return (
-      all.find((pkg) => plan.includes(packageDisplayName(pkg.name).toLowerCase()))?.id ?? null
-    )
+    return all.find((pkg) => plan.includes(packageDisplayName(pkg.name).toLowerCase()))?.id ?? null
   }, [all, usage])
 
   const compared = all.filter((pkg) => compareIds.includes(pkg.id))
 
   const handleBuy = (id: string) => {
-    setBuyPackageId(id)
-    document.getElementById('packages-payment')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    navigate(`/checkout/${id}`)
   }
 
   if (isLoading) {
@@ -277,6 +286,7 @@ export default function PackageCatalogPage() {
                   key={pkg.id}
                   pkg={pkg}
                   isActive={pkg.id === activePackageId}
+                  isPurchased={activePackageIds.has(pkg.id)}
                   isComparing={compareIds.includes(pkg.id)}
                   onToggleFavorite={() => void toggleFavorite(pkg.id)}
                   onToggleCompare={() => dispatch(toggleCompare(pkg.id))}
@@ -336,11 +346,6 @@ export default function PackageCatalogPage() {
               )
             })}
           </div>
-          {buyPackageId && (
-            <p className="sr-only" role="status">
-              {all.find((pkg) => pkg.id === buyPackageId)?.name}
-            </p>
-          )}
         </div>
 
         <div

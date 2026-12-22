@@ -4,6 +4,7 @@ export const ROUTES = {
   login: '/login',
   dashboard: '/dashboard',
   packages: '/packages',
+  checkout: '/checkout/:packageId',
   wallet: '/wallet',
   voucher: '/voucher',
   profile: '/profile',

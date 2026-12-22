@@ -12,6 +12,7 @@ const RegisterPage = lazy(() => import('@/pages/RegisterPage'))
 const LoginPage = lazy(() => import('@/pages/LoginPage'))
 const DashboardPage = lazy(() => import('@/pages/DashboardPage'))
 const PackageCatalogPage = lazy(() => import('@/pages/PackageCatalogPage'))
+const CheckoutPage = lazy(() => import('@/pages/CheckoutPage'))
 const WalletPage = lazy(() => import('@/pages/WalletPage'))
 const RedeemVoucherPage = lazy(() => import('@/pages/RedeemVoucherPage'))
 const ProfilePage = lazy(() => import('@/pages/ProfilePage'))
@@ -39,6 +40,7 @@ export function AppRouter() {
           <Route element={<DashboardLayout />}>
             <Route path={ROUTES.dashboard} element={<DashboardPage />} />
             <Route path={ROUTES.packages} element={<PackageCatalogPage />} />
+            <Route path={ROUTES.checkout} element={<CheckoutPage />} />
             <Route path={ROUTES.wallet} element={<WalletPage />} />
             <Route path={ROUTES.voucher} element={<RedeemVoucherPage />} />
             <Route path={ROUTES.profile} element={<ProfilePage />} />

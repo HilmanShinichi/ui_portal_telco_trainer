@@ -2,6 +2,14 @@ import { baseApi } from '@/app/baseApi'
 
 export type UsagePoint = { day: string; gb: number }
 
+export type ActivePackage = {
+  packageId: string
+  name: string
+  quotaGb: number
+  quotaLeftGb: number
+  validityDays: number
+}
+
 export type UsageSummary = {
   msisdn: string
   label: string
@@ -12,6 +20,7 @@ export type UsageSummary = {
   activeDays: number
   balance: number
   usage: UsagePoint[]
+  activePackages: ActivePackage[]
 }
 
 export type MsisdnOption = { msisdn: string; label: string; type: string }

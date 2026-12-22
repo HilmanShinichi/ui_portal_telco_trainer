@@ -10,11 +10,45 @@ export type Package = {
   isFavorite: boolean
 }
 
+export type PackagePurchaseStatus = 'pending' | 'success' | 'expired'
+
+export type PackagePurchase = {
+  reference: string
+  packageId: string
+  packageName: string
+  amount: number
+  quotaGb: number
+  validityDays: number
+  method: 'qris'
+  status: PackagePurchaseStatus
+  createdAt: string
+  expiresAt: string
+  qrPayload?: string
+}
+
 export const packagesApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     getPackages: builder.query<Package[], void>({
       query: () => '/packages',
       providesTags: ['Packages'],
+    }),
+    createPackagePurchase: builder.mutation<PackagePurchase, string>({
+      query: (packageId) => ({ url: `/packages/${packageId}/purchases`, method: 'POST' }),
+    }),
+    getPackagePurchase: builder.query<PackagePurchase, string>({
+      query: (reference) => `/packages/purchases/${reference}`,
+      async onQueryStarted(_reference, { dispatch, queryFulfilled }) {
+        try {
+          const { data } = await queryFulfilled
+          if (data.status === 'success') {
+            dispatch(
+              packagesApi.util.invalidateTags(['Quota', 'Balance', 'Transactions', 'Profile', 'Packages']),
+            )
+          }
+        } catch {
+          // Status gagal dimuat; error ditampilkan dari state query.
+        }
+      },
     }),
     toggleFavoritePackage: builder.mutation<{ isFavorite: boolean }, string>({
       query: (id) => ({ url: `/packages/${id}/favorite`, method: 'PATCH' }),
@@ -36,4 +70,9 @@ export const packagesApi = baseApi.injectEndpoints({
   }),
 })
 
-export const { useGetPackagesQuery, useToggleFavoritePackageMutation } = packagesApi
+export const {
+  useGetPackagesQuery,
+  useToggleFavoritePackageMutation,
+  useCreatePackagePurchaseMutation,
+  useGetPackagePurchaseQuery,
+} = packagesApi

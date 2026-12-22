@@ -74,6 +74,8 @@ export default function DashboardPage() {
 
   const percent = data ? Math.round((data.quotaLeftGb / Math.max(data.quotaTotalGb, 1)) * 100) : 0
   const quotaValue = data ? `${data.quotaLeftGb.toFixed(1).replace('.', ',')} GB` : ''
+  const activePackages = data?.activePackages ?? []
+  const isMultiPackage = activePackages.length > 1
 
   return (
     <div className="space-y-5 lg:space-y-6">
@@ -106,7 +108,9 @@ export default function DashboardPage() {
 
         <div className="mt-6 flex items-center justify-between gap-4 lg:mt-2 lg:justify-end">
           <div className="lg:text-right">
-            <p className="text-xs leading-4 text-white/80 lg:text-sm">{t('dashboard.quotaLeft')}</p>
+            <p className="text-xs leading-4 text-white/80 lg:text-sm">
+              {isMultiPackage ? t('dashboard.totalQuotaLeft') : t('dashboard.quotaLeft')}
+            </p>
             {isLoading ? (
               <SkeletonBar className="mt-2 h-10 w-36 bg-white/30" />
             ) : data ? (
@@ -119,7 +123,9 @@ export default function DashboardPage() {
                 </p>
                 <p className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-xs leading-4 font-medium lg:bg-transparent lg:px-0">
                   <span className="h-2 w-2 rounded-full bg-[#9CF2E8]" />
-                  {t('dashboard.activeDays', { days: data.activeDays })}
+                  {isMultiPackage
+                    ? t('dashboard.activePackagesCount', { count: activePackages.length })
+                    : t('dashboard.activeDays', { days: data.activeDays })}
                 </p>
               </>
             ) : null}
@@ -138,7 +144,63 @@ export default function DashboardPage() {
           <SectionError message={t('dashboard.loadErrorTitle')} onRetry={refetch} retryLabel={t('common.retry')} />
         )}
 
-        {!isError && (
+        {!isError && isMultiPackage && data && (
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-8">
+            <div className="flex items-center justify-between gap-4 lg:flex-1">
+              <div>
+                <p className="text-xs leading-4 text-[#5c403c] lg:text-sm">{t('dashboard.stat.balanceLabel')}</p>
+                <p className="text-[28px] leading-9 font-bold tracking-tight text-[#141b2b] lg:text-[32px] lg:leading-10">
+                  {formatRupiah(data.balance)}
+                </p>
+              </div>
+              <Link
+                to={ROUTES.wallet}
+                className="inline-flex min-h-11 items-center rounded-full bg-[#b70011] px-5 text-sm leading-5 font-medium text-white hover:bg-[#dc2626]"
+              >
+                {t('dashboard.topUp')}
+              </Link>
+            </div>
+
+            <span className="hidden h-12 w-px bg-[#E6BDB8]/60 lg:block" aria-hidden="true" />
+            <span className="h-px w-full bg-[#E6BDB8]/50 lg:hidden" aria-hidden="true" />
+
+            <div className="grid flex-1 gap-5 sm:grid-cols-2">
+              {activePackages.map((activePackage, index) => (
+                <div key={`${activePackage.packageId}-${index}`}>
+                  <p className="flex flex-wrap items-center gap-1.5">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#9CF2E8]/60 px-2.5 py-1 text-xs leading-4 font-semibold text-[#00504a]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#00655e]" aria-hidden="true" />
+                      {t('dashboard.stat.planLabel')}
+                    </span>
+                    {index === activePackages.length - 1 && (
+                      <span className="inline-flex rounded-full bg-[#FFDAD6] px-2.5 py-1 text-xs leading-4 font-semibold text-[#b70011]">
+                        {t('dashboard.newBadge')}
+                      </span>
+                    )}
+                  </p>
+                  <p className="mt-2 text-lg leading-6 font-bold tracking-tight whitespace-nowrap text-[#141b2b] lg:text-[20px] lg:leading-7">
+                    {activePackage.name}
+                  </p>
+                  <p className="mt-1 text-sm leading-5 text-[#5c403c]">
+                    {t('dashboard.packageRemaining', {
+                      left: `${activePackage.quotaLeftGb.toFixed(1).replace('.', ',')} GB`,
+                      days: activePackage.validityDays,
+                    })}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <Link
+              to={ROUTES.packages}
+              className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border border-[#E6BDB8] px-4 text-sm leading-5 font-medium whitespace-nowrap text-[#5c403c] hover:bg-[#FFF6F5]"
+            >
+              {t('dashboard.seeOtherPackages')}
+            </Link>
+          </div>
+        )}
+
+        {!isError && !isMultiPackage && (
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-8">
             <div className="flex items-center justify-between gap-4 lg:flex-1">
               <div>

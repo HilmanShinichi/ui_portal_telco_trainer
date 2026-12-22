@@ -7,6 +7,8 @@ import { formatCatalogPrice, packageDisplayName } from '../utils/packageDisplay'
 type PackageCardProps = {
   pkg: Package
   isActive: boolean
+  /** Sudah aktif tapi bukan yang ditampilkan sebagai featured (mis. paket lama setelah beli paket baru). */
+  isPurchased?: boolean
   isComparing: boolean
   onToggleCompare: () => void
   onToggleFavorite: () => void
@@ -16,6 +18,7 @@ type PackageCardProps = {
 export function PackageCard({
   pkg,
   isActive,
+  isPurchased = false,
   isComparing,
   onToggleCompare,
   onToggleFavorite,
@@ -111,7 +114,7 @@ export function PackageCard({
           <span>{t('packages.compareLabel')}</span>
         </label>
 
-        {isActive ? (
+        {isActive || isPurchased ? (
           <button
             type="button"
             disabled
