@@ -79,3 +79,14 @@
     background: linear-gradient(145deg, #991b1b 0%, #dc2626 65%, #b70011 100%);
   }
 }
+
+/* Gradien halaman login mengikuti desain Stitch (mobile dulu, desktop >= 1024px). */
+.login-hero-gradient {
+  background: linear-gradient(155deg, #991b1b 0%, #dc2626 70%, #fff5f5 100%);
+}
+
+@media (min-width: 1024px) {
+  .login-hero-gradient {
+    background: linear-gradient(135deg, #b70011 0%, #dc2626 50%, #fff6f5 100%);
+  }
+}

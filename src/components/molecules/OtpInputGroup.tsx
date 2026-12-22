@@ -8,7 +8,7 @@ type OtpInputGroupProps = {
   length?: number
   disabled?: boolean
   invalid?: boolean
-  variant?: 'default' | 'register'
+  variant?: 'default' | 'register' | 'login'
 }
 
 /** Spasi dipakai sebagai penanda slot kosong agar posisi digit tidak bergeser. */
@@ -25,6 +25,7 @@ export function OtpInputGroup({
   const { t } = useTranslation()
   const refs = useRef<Array<HTMLInputElement | null>>([])
   const isRegister = variant === 'register'
+  const isPill = variant === 'register' || variant === 'login'
   const digits = Array.from({ length }, (_, i) => {
     const char = value[i]
     return char && char !== EMPTY ? char : ''
@@ -77,7 +78,14 @@ export function OtpInputGroup({
 
   return (
     <div
-      className={isRegister ? 'grid grid-cols-6 gap-2 sm:gap-3 lg:flex lg:justify-center lg:gap-3 xl:gap-4' : 'flex gap-2'}
+      className={
+        isPill
+          ? cn(
+              'grid grid-cols-6 gap-2 sm:gap-3 lg:flex lg:justify-center lg:gap-3',
+              isRegister && 'xl:gap-4',
+            )
+          : 'flex gap-2'
+      }
       role="group"
       aria-label={t('otp.groupLabel', { length })}
     >
@@ -100,9 +108,10 @@ export function OtpInputGroup({
           aria-invalid={invalid || undefined}
           disabled={disabled}
           className={
-            isRegister
+            isPill
               ? cn(
-                  'h-12 w-full min-w-0 rounded-full border bg-white text-center text-base leading-6 font-semibold text-[#141b2b] tabular-nums transition-colors focus:border-[#b70011] focus:ring-2 focus:ring-[#b70011]/15 focus:outline-none disabled:cursor-not-allowed lg:h-12 lg:w-12 lg:rounded-[16px] xl:h-14 xl:w-14 xl:text-[20px] xl:leading-7',
+                  'h-12 w-full min-w-0 rounded-full border bg-white text-center text-base leading-6 font-semibold text-[#141b2b] tabular-nums transition-colors focus:border-[#b70011] focus:ring-2 focus:ring-[#b70011]/15 focus:outline-none disabled:cursor-not-allowed lg:h-12 lg:w-12 lg:rounded-[16px]',
+                  isRegister && 'xl:h-14 xl:w-14 xl:text-[20px] xl:leading-7',
                   invalid ? 'border-[#ba1a1a]' : 'border-[#E6BDB8]',
                 )
               : cn(

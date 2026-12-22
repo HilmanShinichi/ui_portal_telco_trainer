@@ -1,6 +1,10 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
+import avatarSuccess from '@/assets/svg/illustrations/avatar-success.svg'
+import checkTeal from '@/assets/svg/icons/check-teal.svg'
+import checkWhite from '@/assets/svg/icons/check-white.svg'
+import closeIcon from '@/assets/svg/icons/close.svg'
 import { cn } from '@/utils/cn'
 import { maskMsisdn } from '@/utils/format'
 
@@ -11,54 +15,17 @@ type RegisterSuccessModalProps = {
   onContinue: () => void
 }
 
-function CheckGlyph({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="3"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <polyline points="20 6 9 17 4 12" />
-    </svg>
-  )
-}
-
 function SuccessAvatar() {
   return (
     <div className="relative mb-4 inline-flex h-20 w-20 items-center justify-center rounded-full border border-[#E6BDB8]/40 bg-[#FFF6F5] lg:mb-5 lg:h-24 lg:w-24 lg:border-[#E6BDB8]/50">
-      <svg
+      <img
+        src={avatarSuccess}
+        alt=""
         aria-hidden="true"
         className="h-20 w-20 lg:h-[88px] lg:w-[88px]"
-        viewBox="0 0 88 88"
-        fill="none"
-      >
-        <circle cx="44" cy="44" fill="#FFF5F5" r="44" />
-        <path
-          d="M18 82C18 67.6406 29.6406 56 44 56C58.3594 56 70 67.6406 70 82V88H18V82Z"
-          fill="#DC2626"
-        />
-        <rect fill="#F3C6A5" height="12" rx="6" width="12" x="38" y="48" />
-        <circle cx="44" cy="36" fill="#F7D3B5" r="15" />
-        <path
-          d="M29 34C29 24.6112 35.7157 18 44 18C52.2843 18 59 24.6112 59 34C59 35.5 58.6 36.8 58 37.5C57 31.5 52 27.5 44 27.5C36 27.5 31 31.5 30 37.5C29.4 36.8 29 35.5 29 34Z"
-          fill="#1F2937"
-        />
-        <circle cx="39" cy="36" fill="#111827" r="1.6" />
-        <circle cx="49" cy="36" fill="#111827" r="1.6" />
-        <path
-          d="M40.5 42C41.5 43.5 43 44 44 44C45 44 46.5 43.5 47.5 42"
-          stroke="#9A3412"
-          strokeLinecap="round"
-          strokeWidth="1.6"
-        />
-      </svg>
+      />
       <span className="absolute -right-0.5 -bottom-0.5 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-[#00655e] text-white lg:h-8 lg:w-8">
-        <CheckGlyph className="h-4 w-4" />
+        <img src={checkWhite} alt="" aria-hidden="true" className="h-4 w-4" />
       </span>
     </div>
   )
@@ -118,19 +85,7 @@ export function RegisterSuccessModal({ open, msisdn, onClose, onContinue }: Regi
             className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 rounded-full px-3 text-sm leading-5 font-medium text-[#5c403c] transition-colors hover:bg-[#F1F3FF] hover:text-[#141b2b] lg:px-3.5 lg:hover:bg-[#FFF6F5]"
           >
             <span>{t('auth.registerSuccess.close')}</span>
-            <svg
-              aria-hidden="true"
-              className="h-[18px] w-[18px]"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <line x1="18" x2="6" y1="6" y2="18" />
-              <line x1="6" x2="18" y1="6" y2="18" />
-            </svg>
+            <img src={closeIcon} alt="" aria-hidden="true" className="h-[18px] w-[18px]" />
           </button>
         </div>
 
@@ -138,7 +93,7 @@ export function RegisterSuccessModal({ open, msisdn, onClose, onContinue }: Regi
           <SuccessAvatar />
 
           <div className="inline-flex items-center gap-1.5 rounded-full bg-[#9CF2E8] px-3 py-1.5 text-xs leading-4 font-semibold text-[#00655e] lg:mb-4 lg:bg-[#9CF2E8]/40 lg:px-3.5 lg:font-medium">
-            <CheckGlyph className="h-3.5 w-3.5" />
+            <img src={checkTeal} alt="" aria-hidden="true" className="h-3.5 w-3.5" />
             <span>{t('auth.registerSuccess.status')}</span>
           </div>
 
@@ -164,7 +119,7 @@ export function RegisterSuccessModal({ open, msisdn, onClose, onContinue }: Regi
             label={t('auth.registerSuccess.statusLabel')}
             value={
               <span className="inline-flex items-center gap-1 rounded-full bg-[#9CF2E8] px-2.5 py-0.5 text-xs leading-4 font-semibold text-[#00655e] lg:bg-[#9CF2E8]/40 lg:font-medium">
-                <CheckGlyph className="h-3.5 w-3.5 lg:hidden" />
+                <img src={checkTeal} alt="" aria-hidden="true" className="h-3.5 w-3.5 lg:hidden" />
                 {t('auth.registerSuccess.statusValue')}
               </span>
             }

@@ -3,6 +3,10 @@ import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import checkSuccess from '@/assets/svg/icons/check-success.svg'
+import circleMuted from '@/assets/svg/icons/circle-muted.svg'
+import eyeIcon from '@/assets/svg/icons/eye.svg'
+import eyeOffIcon from '@/assets/svg/icons/eye-off.svg'
 import { Spinner } from '@/components/atoms/Spinner'
 import { ROUTES } from '@/constants/routes'
 import { getApiErrorMessage } from '@/utils/apiError'
@@ -17,84 +21,6 @@ const PASSWORD_RULES = [
   { key: 'digit', labelKey: 'auth.register.rules.digit' },
   { key: 'symbol', labelKey: 'auth.register.rules.symbol' },
 ] as const
-
-function CheckIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={className}
-      viewBox="0 0 24 24"
-      width="16"
-      height="16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <polyline points="20 6 9 17 4 12" />
-    </svg>
-  )
-}
-
-function CircleIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={className}
-      viewBox="0 0 24 24"
-      width="16"
-      height="16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <circle cx="12" cy="12" r="9" />
-    </svg>
-  )
-}
-
-function EyeIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-      <circle cx="12" cy="12" r="3" />
-    </svg>
-  )
-}
-
-function EyeOffIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
-      <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
-      <path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
-      <path d="M2 2l20 20" />
-    </svg>
-  )
-}
 
 export function RegisterForm() {
   const { t } = useTranslation()
@@ -193,7 +119,7 @@ export function RegisterForm() {
               id="register-msisdn-valid"
               className="mt-2 flex items-center gap-1.5 text-xs leading-4 font-medium text-[#00655e] lg:mt-1.5"
             >
-              <CheckIcon className="h-4 w-4 shrink-0" />
+              <img src={checkSuccess} alt="" aria-hidden="true" className="h-4 w-4 shrink-0" />
               <span>{t('auth.register.msisdnValid')}</span>
             </p>
           ) : (
@@ -226,7 +152,11 @@ export function RegisterForm() {
               aria-label={showPassword ? t('auth.register.hidePassword') : t('auth.register.showPassword')}
               className="absolute top-1/2 right-1.5 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-[#5c403c] transition-colors hover:text-[#141b2b]"
             >
-              {showPassword ? <EyeOffIcon /> : <EyeIcon />}
+              {showPassword ? (
+                <img src={eyeOffIcon} alt="" aria-hidden="true" className="h-5 w-5" />
+              ) : (
+                <img src={eyeIcon} alt="" aria-hidden="true" className="h-5 w-5" />
+              )}
             </button>
           </div>
 
@@ -241,11 +171,12 @@ export function RegisterForm() {
                     met ? 'text-[#00655e]' : 'text-[#5c403c]',
                   )}
                 >
-                  {met ? (
-                    <CheckIcon className="h-4 w-4 shrink-0" />
-                  ) : (
-                    <CircleIcon className="h-4 w-4 shrink-0" />
-                  )}
+                  <img
+                    src={met ? checkSuccess : circleMuted}
+                    alt=""
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0"
+                  />
                   <span>{t(rule.labelKey)}</span>
                 </li>
               )

@@ -1,6 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
+import closeIcon from '@/assets/svg/icons/close.svg'
+import lockDanger from '@/assets/svg/icons/lock-danger.svg'
+import lockPrimary from '@/assets/svg/icons/lock-primary.svg'
+import warningTriangleDanger from '@/assets/svg/icons/warning-triangle-danger.svg'
 import { maskMsisdn } from '@/utils/format'
 
 type VerificationFailedModalProps = {
@@ -11,49 +15,12 @@ type VerificationFailedModalProps = {
   onResend: () => void
 }
 
-function WarningTriangle() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="h-4 w-4 shrink-0"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-      <line x1="12" x2="12" y1="9" y2="13" />
-      <line x1="12" x2="12.01" y1="17" y2="17" />
-    </svg>
-  )
-}
-
-function LockGlyph() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="h-4 w-4 shrink-0 text-[#b70011] lg:text-[#93000A]"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <rect height="11" rx="2" ry="2" width="18" x="3" y="11" />
-      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-    </svg>
-  )
-}
-
 function FailedChip() {
   const { t } = useTranslation()
 
   return (
     <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFDAD6] px-3 py-1.5 text-xs leading-4 text-[#93000A] lg:gap-2 lg:px-3.5 lg:font-semibold">
-      <WarningTriangle />
+      <img src={warningTriangleDanger} alt="" aria-hidden="true" className="h-4 w-4 shrink-0" />
       <span>{t('auth.verifyFailed.status')}</span>
     </span>
   )
@@ -113,19 +80,12 @@ export function VerificationFailedModal({
             className="-mr-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-3 text-sm leading-5 font-medium text-[#5c403c] transition-colors hover:bg-[#F1F3FF] hover:text-[#141b2b] lg:mr-0"
           >
             <span>{t('auth.verifyFailed.close')}</span>
-            <svg
+            <img
+              src={closeIcon}
+              alt=""
               aria-hidden="true"
               className="h-4 w-4 lg:h-[18px] lg:w-[18px]"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <line x1="18" x2="6" y1="6" y2="18" />
-              <line x1="6" x2="18" y1="6" y2="18" />
-            </svg>
+            />
           </button>
         </div>
 
@@ -152,7 +112,8 @@ export function VerificationFailedModal({
         </div>
 
         <div className="mt-3 flex items-center gap-2 px-1 text-[#5c403c] lg:mt-0 lg:mb-8 lg:gap-2.5">
-          <LockGlyph />
+          <img src={lockPrimary} alt="" aria-hidden="true" className="h-4 w-4 shrink-0 lg:hidden" />
+          <img src={lockDanger} alt="" aria-hidden="true" className="hidden h-4 w-4 shrink-0 lg:block" />
           <span className="text-xs leading-[18px]">{t('auth.verifyFailed.warning')}</span>
         </div>
 

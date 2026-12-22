@@ -2,7 +2,6 @@ import { lazy, Suspense } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Route, Routes } from 'react-router-dom'
 import { Spinner } from '@/components/atoms/Spinner'
-import { AuthLayout } from '@/components/templates/AuthLayout'
 import { CheckoutWizardLayout } from '@/components/templates/CheckoutWizardLayout'
 import { DashboardLayout } from '@/components/templates/DashboardLayout'
 import { ROUTES } from '@/constants/routes'
@@ -34,10 +33,7 @@ export function AppRouter() {
       <Routes>
         <Route path={ROUTES.landing} element={<LandingPage />} />
         <Route path={ROUTES.register} element={<RegisterPage />} />
-
-        <Route element={<AuthLayout />}>
-          <Route path={ROUTES.login} element={<LoginPage />} />
-        </Route>
+        <Route path={ROUTES.login} element={<LoginPage />} />
 
         <Route element={<ProtectedRoute />}>
           <Route element={<DashboardLayout />}>
