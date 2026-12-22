@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslation } from 'react-i18next'
@@ -9,6 +9,7 @@ import shieldCheckTeal from '@/assets/svg/icons/shield-check-teal.svg'
 import shieldOutlinePrimary from '@/assets/svg/icons/shield-outline-primary.svg'
 import { Spinner } from '@/components/atoms/Spinner'
 import { OtpInputGroup } from '@/components/molecules/OtpInputGroup'
+import { LoginFailedModal } from '@/components/organisms/LoginFailedModal'
 import { useAppDispatch } from '@/app/hooks'
 import { ROUTES } from '@/constants/routes'
 import { getApiErrorMessage } from '@/utils/apiError'
@@ -61,107 +62,143 @@ function ErrorBanner({ message }: { message: string }) {
 
 function PasswordLoginForm() {
   const { t } = useTranslation()
-  const [login, { isLoading, error }] = useLoginMutation()
+  const [login, { isLoading }] = useLoginMutation()
   const onSuccess = useLoginSuccess()
   const [showPassword, setShowPassword] = useState(false)
   const [showForgotHint, setShowForgotHint] = useState(false)
+  const [failedOpen, setFailedOpen] = useState(false)
+  const [failedDescription, setFailedDescription] = useState<string | null>(null)
+  const restoreFocusRef = useRef(false)
   const {
     register,
     handleSubmit,
+    setFocus,
     formState: { errors },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: { msisdn: '081234567890', password: '' },
   })
 
+  useEffect(() => {
+    if (failedOpen || !restoreFocusRef.current) return
+    restoreFocusRef.current = false
+    setFocus('password')
+  }, [failedOpen, setFocus])
+
+  const closeFailed = () => setFailedOpen(false)
+
+  const retryFailed = () => {
+    restoreFocusRef.current = true
+    setFailedOpen(false)
+  }
+
+  const forgotFromFailed = () => {
+    setFailedOpen(false)
+    setShowForgotHint(true)
+  }
+
   const onSubmit = handleSubmit(async (values) => {
     try {
       const session = await login(values).unwrap()
       onSuccess(session)
-    } catch {
-      // Pesan error diambil dari state mutation.
+    } catch (error) {
+      const status =
+        typeof error === 'object' && error !== null && 'status' in error
+          ? (error as { status?: unknown }).status
+          : undefined
+      // 401 = kredensial salah; pakai copy Stitch. Error lain (jaringan/server) pakai pesan aslinya.
+      setFailedDescription(status === 401 ? null : getApiErrorMessage(error))
+      setFailedOpen(true)
     }
   })
 
   return (
-    <form className="space-y-5" onSubmit={onSubmit} noValidate>
-      <div>
-        <label htmlFor="login-msisdn" className={LABEL_CLASS}>
-          {t('auth.login.msisdnLabel')}
-        </label>
-        <input
-          id="login-msisdn"
-          type="tel"
-          inputMode="numeric"
-          autoComplete="tel"
-          placeholder="0812-3456-7890"
-          aria-invalid={Boolean(errors.msisdn) || undefined}
-          aria-describedby={errors.msisdn ? 'login-msisdn-error' : undefined}
-          className={fieldClass(Boolean(errors.msisdn), 'px-4 lg:px-5')}
-          {...register('msisdn')}
-        />
-        {errors.msisdn && (
-          <p id="login-msisdn-error" role="alert" className={ERROR_CLASS}>
-            {t(errors.msisdn.message ?? 'validation.msisdn')}
-          </p>
-        )}
-      </div>
-
-      <div>
-        <label htmlFor="login-password" className={LABEL_CLASS}>
-          {t('auth.login.passwordLabel')}
-        </label>
-        <div className="relative">
+    <>
+      <form className="space-y-5" onSubmit={onSubmit} noValidate>
+        <div>
+          <label htmlFor="login-msisdn" className={LABEL_CLASS}>
+            {t('auth.login.msisdnLabel')}
+          </label>
           <input
-            id="login-password"
-            type={showPassword ? 'text' : 'password'}
-            autoComplete="current-password"
-            aria-invalid={Boolean(errors.password) || undefined}
-            aria-describedby={errors.password ? 'login-password-error' : undefined}
-            className={fieldClass(Boolean(errors.password), 'pr-12 pl-4 lg:pl-5')}
-            {...register('password')}
+            id="login-msisdn"
+            type="tel"
+            inputMode="numeric"
+            autoComplete="tel"
+            placeholder="0812-3456-7890"
+            aria-invalid={Boolean(errors.msisdn) || undefined}
+            aria-describedby={errors.msisdn ? 'login-msisdn-error' : undefined}
+            className={fieldClass(Boolean(errors.msisdn), 'px-4 lg:px-5')}
+            {...register('msisdn')}
           />
-          <button
-            type="button"
-            onClick={() => setShowPassword((visible) => !visible)}
-            aria-label={showPassword ? t('auth.login.hidePassword') : t('auth.login.showPassword')}
-            className="absolute top-1/2 right-1 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-[#5c403c] transition-colors hover:text-[#b70011] lg:right-2"
-          >
-            {showPassword ? (
-              <img src={eyeOffIcon} alt="" aria-hidden="true" className="h-5 w-5" />
-            ) : (
-              <img src={eyeIcon} alt="" aria-hidden="true" className="h-5 w-5" />
-            )}
-          </button>
+          {errors.msisdn && (
+            <p id="login-msisdn-error" role="alert" className={ERROR_CLASS}>
+              {t(errors.msisdn.message ?? 'validation.msisdn')}
+            </p>
+          )}
         </div>
-        {errors.password && (
-          <p id="login-password-error" role="alert" className={ERROR_CLASS}>
-            {t(errors.password.message ?? 'validation.passwordMinLogin')}
-          </p>
-        )}
-        <div className="mt-2 flex justify-end">
-          <button
-            type="button"
-            onClick={() => setShowForgotHint((visible) => !visible)}
-            className="inline-flex min-h-[44px] items-center text-sm leading-5 font-medium text-[#b70011] transition-colors hover:text-[#dc2626] lg:min-h-0"
-          >
-            {t('auth.login.forgotPassword')}
-          </button>
+
+        <div>
+          <label htmlFor="login-password" className={LABEL_CLASS}>
+            {t('auth.login.passwordLabel')}
+          </label>
+          <div className="relative">
+            <input
+              id="login-password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="current-password"
+              aria-invalid={Boolean(errors.password) || undefined}
+              aria-describedby={errors.password ? 'login-password-error' : undefined}
+              className={fieldClass(Boolean(errors.password), 'pr-12 pl-4 lg:pl-5')}
+              {...register('password')}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((visible) => !visible)}
+              aria-label={showPassword ? t('auth.login.hidePassword') : t('auth.login.showPassword')}
+              className="absolute top-1/2 right-1 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-[#5c403c] transition-colors hover:text-[#b70011] lg:right-2"
+            >
+              {showPassword ? (
+                <img src={eyeOffIcon} alt="" aria-hidden="true" className="h-5 w-5" />
+              ) : (
+                <img src={eyeIcon} alt="" aria-hidden="true" className="h-5 w-5" />
+              )}
+            </button>
+          </div>
+          {errors.password && (
+            <p id="login-password-error" role="alert" className={ERROR_CLASS}>
+              {t(errors.password.message ?? 'validation.passwordMinLogin')}
+            </p>
+          )}
+          <div className="mt-2 flex justify-end">
+            <button
+              type="button"
+              onClick={() => setShowForgotHint((visible) => !visible)}
+              className="inline-flex min-h-[44px] items-center text-sm leading-5 font-medium text-[#b70011] transition-colors hover:text-[#dc2626] lg:min-h-0"
+            >
+              {t('auth.login.forgotPassword')}
+            </button>
+          </div>
+          {showForgotHint && (
+            <p role="status" className="mt-1 text-right text-xs leading-4 text-[#5c403c]">
+              {t('auth.login.demoNote')}
+            </p>
+          )}
         </div>
-        {showForgotHint && (
-          <p role="status" className="mt-1 text-right text-xs leading-4 text-[#5c403c]">
-            {t('auth.login.demoNote')}
-          </p>
-        )}
-      </div>
 
-      {error && <ErrorBanner message={getApiErrorMessage(error)} />}
+        <button type="submit" disabled={isLoading} className={PRIMARY_BUTTON_CLASS}>
+          {isLoading && <Spinner className="size-4" />}
+          {t('auth.login.submitPassword')}
+        </button>
+      </form>
 
-      <button type="submit" disabled={isLoading} className={PRIMARY_BUTTON_CLASS}>
-        {isLoading && <Spinner className="size-4" />}
-        {t('auth.login.submitPassword')}
-      </button>
-    </form>
+      <LoginFailedModal
+        open={failedOpen}
+        description={failedDescription ?? undefined}
+        onClose={closeFailed}
+        onRetry={retryFailed}
+        onForgotPassword={forgotFromFailed}
+      />
+    </>
   )
 }
 

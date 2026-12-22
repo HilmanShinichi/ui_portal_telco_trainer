@@ -90,3 +90,18 @@
     background: linear-gradient(135deg, #b70011 0%, #dc2626 50%, #fff6f5 100%);
   }
 }
+
+/* Hero dashboard mengikuti desain Stitch (mobile dulu, desktop >= 1024px). */
+.dashboard-hero-gradient {
+  background:
+    radial-gradient(120% 90% at 85% 120%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(155deg, #b70011 0%, #dc2626 62%, #ef4444 100%);
+}
+
+@media (min-width: 1024px) {
+  .dashboard-hero-gradient {
+    background:
+      radial-gradient(80% 140% at 100% 100%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 60%),
+      linear-gradient(135deg, #b70011 0%, #dc2626 55%, #ef4444 100%);
+  }
+}
