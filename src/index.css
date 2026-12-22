@@ -91,6 +91,17 @@
   }
 }
 
+/* Hero katalog paket mengikuti desain Stitch (mobile dulu, desktop >= 1024px). */
+.catalog-hero-gradient {
+  background: linear-gradient(160deg, #991b1b 0%, #dc2626 55%, #fff5f5 100%);
+}
+
+@media (min-width: 1024px) {
+  .catalog-hero-gradient {
+    background: linear-gradient(135deg, #991b1b 0%, #dc2626 58%, #fecaca 88%, #fff5f5 100%);
+  }
+}
+
 /* Hero dashboard mengikuti desain Stitch (mobile dulu, desktop >= 1024px). */
 .dashboard-hero-gradient {
   background:

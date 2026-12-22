@@ -18,6 +18,9 @@ export const authApi = baseApi.injectEndpoints({
     login: builder.mutation<LoginResponse, LoginInput>({
       query: (body) => ({ url: '/auth/login', method: 'POST', body }),
     }),
+    getSession: builder.query<LoginResponse, void>({
+      query: () => '/auth/session',
+    }),
     logout: builder.mutation<{ message: string }, void>({
       query: () => ({ url: '/auth/logout', method: 'POST' }),
     }),
@@ -29,5 +32,6 @@ export const {
   useRequestOtpMutation,
   useVerifyOtpMutation,
   useLoginMutation,
+  useGetSessionQuery,
   useLogoutMutation,
 } = authApi

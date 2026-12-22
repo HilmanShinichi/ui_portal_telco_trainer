@@ -11,7 +11,12 @@ import { getApiErrorMessage } from '@/utils/apiError'
 import { useRedeemVoucherMutation } from '../api/voucherApi'
 import { voucherSchema, type VoucherFormValues } from '../schemas/voucherSchema'
 
-export function RedeemVoucherForm() {
+type RedeemVoucherFormProps = {
+  /** `embedded` = form polos tanpa kartu untuk ditempel di section Voucher katalog paket. */
+  variant?: 'standalone' | 'embedded'
+}
+
+export function RedeemVoucherForm({ variant = 'standalone' }: RedeemVoucherFormProps) {
   const { t } = useTranslation()
   const msisdn = useAppSelector((state) => state.auth.activeMsisdn)
   const [redeem, { isLoading, error, reset }] = useRedeemVoucherMutation()
@@ -38,6 +43,54 @@ export function RedeemVoucherForm() {
       // Pesan error diambil dari state mutation.
     }
   })
+
+  if (variant === 'embedded') {
+    return (
+      <form className="flex flex-col gap-4" onSubmit={onSubmit} noValidate>
+        <div>
+          <label htmlFor="voucher-code" className="mb-2 block text-sm leading-5 font-medium text-[#141b2b]">
+            {t('packages.voucher.codeLabel')}
+          </label>
+          <input
+            id="voucher-code"
+            type="text"
+            autoComplete="off"
+            placeholder="TELCO2026EXTRA"
+            aria-invalid={Boolean(errors.code) || undefined}
+            aria-describedby={errors.code ? 'voucher-code-error' : undefined}
+            className="h-[48px] w-full rounded-xl border border-[#E6BDB8] bg-white px-4 font-mono text-sm tracking-wider text-[#141b2b] uppercase transition-colors outline-none placeholder:text-[#916f6b] focus:border-[#b70011]"
+            {...register('code')}
+          />
+          {errors.code && (
+            <p id="voucher-code-error" role="alert" className="mt-1.5 text-xs leading-4 font-medium text-[#ba1a1a]">
+              {t(errors.code.message ?? 'validation.voucherCode')}
+            </p>
+          )}
+        </div>
+
+        {error && (
+          <p role="alert" className="rounded-xl bg-[#FFDAD6]/60 px-4 py-3 text-sm leading-5 font-medium text-[#93000a]">
+            {getApiErrorMessage(error)}
+          </p>
+        )}
+        {successMessage && (
+          <p role="status" className="flex items-start gap-2 rounded-xl bg-[#9CF2E8]/40 px-4 py-3 text-sm leading-5 font-medium text-[#00504a]">
+            <Icon name="check" className="mt-0.5 size-4 shrink-0" />
+            {successMessage}
+          </p>
+        )}
+
+        <button
+          type="submit"
+          disabled={isLoading}
+          className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#b70011] px-5 text-sm leading-5 font-semibold text-white transition-colors hover:bg-[#dc2626] disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {isLoading && <span className="mr-2 size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true" />}
+          {t('packages.voucher.submit')}
+        </button>
+      </form>
+    )
+  }
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">

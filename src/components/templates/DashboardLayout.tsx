@@ -6,6 +6,7 @@ import signalPrimary from '@/assets/svg/icons/signal-primary.svg'
 import { ConfirmDialog } from '@/components/organisms/ConfirmDialog'
 import { LanguageSwitcher } from '@/components/molecules/LanguageSwitcher'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
+import { baseApi } from '@/app/baseApi'
 import { useLogoutMutation } from '@/features/auth/api/authApi'
 import { clearSession } from '@/features/auth/slices/authSlice'
 import { APP_NAME, ROUTES } from '@/constants/routes'
@@ -50,6 +51,7 @@ export function DashboardLayout() {
       // Sesi lokal tetap dibersihkan meski request logout gagal.
     }
     dispatch(clearSession())
+    dispatch(baseApi.util.resetApiState())
     setConfirmOpen(false)
     navigate(ROUTES.login, { replace: true })
   }
