@@ -14,6 +14,7 @@ export type FamilyMember = {
   role: string
   msisdn: string
   allocationGb: number
+  usedGb: number
 }
 
 export type FamilyQuota = {
@@ -43,6 +44,17 @@ export const profileApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ['FamilyMembers'],
     }),
+    updateFamilyAllocations: builder.mutation<
+      FamilyQuota,
+      { allocations: Array<{ id: string; allocationGb: number }> }
+    >({
+      query: (body) => ({ url: '/profile/family/allocations', method: 'PATCH', body }),
+      invalidatesTags: ['FamilyMembers'],
+    }),
+    addFamilyMember: builder.mutation<FamilyQuota, { name: string; msisdn: string; allocationGb: number }>({
+      query: (body) => ({ url: '/profile/family', method: 'POST', body }),
+      invalidatesTags: ['FamilyMembers'],
+    }),
   }),
 })
 
@@ -51,4 +63,6 @@ export const {
   useUpdateProfileMutation,
   useGetFamilyQuotaQuery,
   useUpdateFamilyAllocationMutation,
+  useUpdateFamilyAllocationsMutation,
+  useAddFamilyMemberMutation,
 } = profileApi

@@ -15,7 +15,7 @@ import { cn } from '@/utils/cn'
 const DASHBOARD_NAV = [
   { labelKey: 'nav.dashboard', to: ROUTES.dashboard },
   { labelKey: 'nav.packages', to: ROUTES.packages },
-  { labelKey: 'nav.family', to: ROUTES.profile },
+  { labelKey: 'nav.family', to: ROUTES.family },
   { labelKey: 'nav.profile', to: ROUTES.profile },
 ] as const
 

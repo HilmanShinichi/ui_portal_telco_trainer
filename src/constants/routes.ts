@@ -7,6 +7,7 @@ export const ROUTES = {
   checkout: '/checkout/:packageId',
   wallet: '/wallet',
   voucher: '/voucher',
+  family: '/family',
   profile: '/profile',
   buySim: '/buy-sim',
 } as const

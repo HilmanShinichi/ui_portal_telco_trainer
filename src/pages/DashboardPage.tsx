@@ -20,7 +20,7 @@ import { formatRupiah, maskMsisdn } from '@/utils/format'
 const QUICK_LINKS = [
   { to: ROUTES.packages, labelKey: 'dashboard.quick.packages.label', icon: quickPackage },
   { to: ROUTES.voucher, labelKey: 'dashboard.quick.voucher.label', icon: quickVoucher },
-  { to: ROUTES.profile, labelKey: 'dashboard.quick.family.label', icon: quickFamily },
+  { to: ROUTES.family, labelKey: 'dashboard.quick.family.label', icon: quickFamily },
   { to: ROUTES.buySim, labelKey: 'dashboard.quick.buySim.label', icon: quickSim },
 ] as const
 
