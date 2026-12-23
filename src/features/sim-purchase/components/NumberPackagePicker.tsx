@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button } from '@/components/atoms/Button'
-import { Icon } from '@/components/atoms/Icon'
+import checkCircleTeal from '@/assets/svg/icons/check-circle-teal.svg'
+import warningTrianglePrimary from '@/assets/svg/icons/warning-triangle-primary.svg'
 import { SkeletonBar } from '@/components/atoms/SkeletonBar'
 import { useGetPackagesQuery } from '@/features/packages/api/packagesApi'
 import { cn } from '@/utils/cn'
@@ -14,6 +14,8 @@ type NumberPackagePickerProps = {
   onChange: (value: { msisdn: string; packageId: string }) => void
 }
 
+const SKELETON_STYLE = { backgroundColor: '#FDE8E8' } as const
+
 export function NumberPackagePicker({ msisdn, packageId, onChange }: NumberPackagePickerProps) {
   const { t } = useTranslation()
   const numbersQuery = useGetNumbersQuery()
@@ -25,29 +27,31 @@ export function NumberPackagePicker({ msisdn, packageId, onChange }: NumberPacka
 
   if (isLoading) {
     return (
-      <div className="space-y-3" aria-label={t('sim.number.loadingAria')}>
-        <SkeletonBar className="h-14 w-full" />
-        <SkeletonBar className="h-14 w-full" />
-        <SkeletonBar className="h-24 w-full" />
+      <div className="space-y-4" aria-label={t('sim.number.loadingAria')}>
+        <SkeletonBar className="h-14 w-full" style={{ ...SKELETON_STYLE, borderRadius: 16 }} />
+        <SkeletonBar className="h-14 w-full" style={{ ...SKELETON_STYLE, borderRadius: 16 }} />
+        <SkeletonBar className="h-24 w-full" style={{ ...SKELETON_STYLE, borderRadius: 16 }} />
       </div>
     )
   }
 
   if (numbersQuery.isError || packagesQuery.isError) {
     return (
-      <div role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-700">
-        <p className="font-semibold">{t('sim.number.loadError')}</p>
-        <Button
-          variant="secondary"
-          size="sm"
-          className="mt-3"
+      <div role="alert" className="rounded-2xl border border-[#E6BDB8]/60 bg-[#FDECEA] p-5">
+        <div className="flex items-start gap-3">
+          <img src={warningTrianglePrimary} alt="" aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" />
+          <p className="text-sm leading-5 font-semibold text-[#b70011]">{t('sim.number.loadError')}</p>
+        </div>
+        <button
+          type="button"
           onClick={() => {
             if (numbersQuery.isError) void numbersQuery.refetch()
             if (packagesQuery.isError) void packagesQuery.refetch()
           }}
+          className="mt-4 inline-flex min-h-11 items-center justify-center rounded-full bg-[#b70011] px-5 text-sm font-medium text-white hover:bg-[#dc2626]"
         >
-          {t('common.retry')}
-        </Button>
+          {t('sim.availability.retry')}
+        </button>
       </div>
     )
   }
@@ -66,10 +70,10 @@ export function NumberPackagePicker({ msisdn, packageId, onChange }: NumberPacka
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <fieldset>
-        <legend className="text-sm font-bold text-slate-800">{t('sim.number.numberLegend')}</legend>
-        <div role="radiogroup" aria-label={t('sim.number.numberAria')} className="mt-2 grid gap-2 sm:grid-cols-3">
+        <legend className="text-base leading-6 font-bold text-[#141b2b]">{t('sim.number.numberLegend')}</legend>
+        <div role="radiogroup" aria-label={t('sim.number.numberAria')} className="mt-3 grid gap-2.5 sm:grid-cols-3">
           {numbers.map((item) => {
             const selected = number === item.msisdn
             return (
@@ -80,10 +84,10 @@ export function NumberPackagePicker({ msisdn, packageId, onChange }: NumberPacka
                 aria-checked={selected}
                 onClick={() => selectNumber(item.msisdn)}
                 className={cn(
-                  'min-h-12 rounded-xl border px-3 font-mono text-sm font-semibold transition-colors',
+                  'min-h-12 rounded-xl border-2 px-3 text-sm font-semibold tracking-tight transition-colors tabular-nums',
                   selected
-                    ? 'border-sky-700 bg-sky-50 text-sky-800'
-                    : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
+                    ? 'border-[#b70011] bg-[#FFF6F5] text-[#141b2b]'
+                    : 'border-[#E6BDB8] bg-white text-[#5c403c] hover:border-[#b70011]/50',
                 )}
               >
                 {formatMsisdn(item.msisdn)}
@@ -94,8 +98,8 @@ export function NumberPackagePicker({ msisdn, packageId, onChange }: NumberPacka
       </fieldset>
 
       <fieldset>
-        <legend className="text-sm font-bold text-slate-800">{t('sim.number.packageLegend')}</legend>
-        <div role="radiogroup" aria-label={t('sim.number.packageAria')} className="mt-2 space-y-2">
+        <legend className="text-base leading-6 font-bold text-[#141b2b]">{t('sim.number.packageLegend')}</legend>
+        <div role="radiogroup" aria-label={t('sim.number.packageAria')} className="mt-3 space-y-2.5">
           {packages.map((item) => {
             const selected = pkg === item.id
             return (
@@ -106,19 +110,23 @@ export function NumberPackagePicker({ msisdn, packageId, onChange }: NumberPacka
                 aria-checked={selected}
                 onClick={() => selectPackage(item.id)}
                 className={cn(
-                  'flex w-full items-center justify-between gap-3 rounded-xl border-2 px-4 py-3 text-left transition-colors',
-                  selected ? 'border-sky-700 bg-sky-50' : 'border-slate-200 bg-white hover:bg-slate-50',
+                  'flex w-full items-center justify-between gap-3 rounded-2xl border-2 px-4 py-3 text-left transition-colors',
+                  selected
+                    ? 'border-[#b70011] bg-[#FFF6F5]'
+                    : 'border-[#E6BDB8] bg-white hover:border-[#b70011]/50',
                 )}
               >
-                <span>
-                  <span className="block text-sm font-bold text-slate-900">{item.name}</span>
-                  <span className="block text-xs text-slate-500">
+                <span className="min-w-0">
+                  <span className="block text-sm leading-5 font-bold text-[#141b2b] lg:text-base lg:leading-6">
+                    {item.name}
+                  </span>
+                  <span className="block text-xs leading-4 text-[#5c403c] lg:text-sm lg:leading-5">
                     {t('common.gbDays', { quota: item.quotaGb, days: item.validityDays })}
                   </span>
                 </span>
-                <span className="flex items-center gap-2 text-sm font-bold text-sky-800">
+                <span className="flex shrink-0 items-center gap-2 text-sm leading-5 font-bold text-[#b70011] tabular-nums lg:text-base">
                   {formatRupiah(item.price)}
-                  {selected && <Icon name="check" className="size-4" />}
+                  {selected && <img src={checkCircleTeal} alt="" aria-hidden="true" className="h-5 w-5" />}
                 </span>
               </button>
             )
@@ -126,7 +134,9 @@ export function NumberPackagePicker({ msisdn, packageId, onChange }: NumberPacka
         </div>
       </fieldset>
 
-      {!number || !pkg ? <p className="text-xs text-slate-500">{t('sim.number.incomplete')}</p> : null}
+      {!number || !pkg ? (
+        <p className="text-sm leading-5 text-[#5c403c]">{t('sim.number.incomplete')}</p>
+      ) : null}
     </div>
   )
 }

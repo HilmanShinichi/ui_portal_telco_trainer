@@ -1,20 +1,29 @@
-import { useTranslation } from 'react-i18next'
-import { FamilyQuotaManager } from '@/features/profile/components/FamilyQuotaManager'
-import { ProfileForm } from '@/features/profile/components/ProfileForm'
+import { useAppSelector } from '@/app/hooks'
+import { useGetMsisdnListQuery, useGetUsageSummaryQuery } from '@/features/dashboard/api/dashboardApi'
+import { ProfileAccountSummary } from '@/features/profile/components/ProfileAccountSummary'
+import { ProfileHero } from '@/features/profile/components/ProfileHero'
+import { ProfileIdentity } from '@/features/profile/components/ProfileIdentity'
+import { ProfileNumbers } from '@/features/profile/components/ProfileNumbers'
+import { ProfileSecurity } from '@/features/profile/components/ProfileSecurity'
 
 export default function ProfilePage() {
-  const { t } = useTranslation()
+  const activeMsisdn = useAppSelector((state) => state.auth.activeMsisdn)
+  const { isFetching: usageFetching } = useGetUsageSummaryQuery(activeMsisdn)
+  const { isFetching: linesFetching } = useGetMsisdnListQuery()
 
   return (
-    <div className="space-y-6">
-      <header>
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">{t('profile.title')}</h1>
-        <p className="mt-1 text-sm text-slate-600">{t('profile.subtitle')}</p>
-      </header>
+    <div>
+      <ProfileHero msisdn={activeMsisdn} updating={usageFetching || linesFetching} />
+      <ProfileAccountSummary msisdn={activeMsisdn} />
 
-      <div className="grid gap-5 xl:grid-cols-[1fr_1.35fr] xl:items-start">
-        <ProfileForm />
-        <FamilyQuotaManager />
+      <div className="mt-10 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:items-start lg:gap-16">
+        <div className="lg:col-span-7">
+          <ProfileNumbers />
+        </div>
+        <div className="flex flex-col gap-10 lg:col-span-5">
+          <ProfileIdentity />
+          <ProfileSecurity />
+        </div>
       </div>
     </div>
   )

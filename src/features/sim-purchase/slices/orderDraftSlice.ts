@@ -24,7 +24,8 @@ export type OrderDraftState = {
 }
 
 const initialState: OrderDraftState = {
-  type: null,
+  // Desain Stitch menampilkan Kartu fisik sebagai pilihan awal.
+  type: 'physical',
   msisdn: null,
   packageId: null,
   address: null,

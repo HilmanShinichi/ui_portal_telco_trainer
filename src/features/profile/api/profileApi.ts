@@ -32,6 +32,10 @@ export const profileApi = baseApi.injectEndpoints({
       query: (body) => ({ url: '/profile', method: 'PATCH', body }),
       invalidatesTags: ['Profile'],
     }),
+    updateIdentity: builder.mutation<Profile, { nik: string }>({
+      query: (body) => ({ url: '/profile/identity', method: 'PATCH', body }),
+      invalidatesTags: ['Profile'],
+    }),
     getFamilyQuota: builder.query<FamilyQuota, void>({
       query: () => '/profile/family',
       providesTags: ['FamilyMembers'],
@@ -61,6 +65,7 @@ export const profileApi = baseApi.injectEndpoints({
 export const {
   useGetProfileQuery,
   useUpdateProfileMutation,
+  useUpdateIdentityMutation,
   useGetFamilyQuotaQuery,
   useUpdateFamilyAllocationMutation,
   useUpdateFamilyAllocationsMutation,

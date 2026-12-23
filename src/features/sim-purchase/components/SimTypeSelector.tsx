@@ -1,15 +1,17 @@
 import { useTranslation } from 'react-i18next'
-import { Icon, type IconName } from '@/components/atoms/Icon'
+import esimMuted from '@/assets/svg/icons/esim-muted.svg'
+import esimPrimary from '@/assets/svg/icons/esim-primary.svg'
+import simCardMuted from '@/assets/svg/icons/sim-card-muted.svg'
+import simCardPrimary from '@/assets/svg/icons/sim-card-primary.svg'
 import { cn } from '@/utils/cn'
-import { formatRupiah } from '@/utils/format'
 import type { SimType } from '../slices/orderDraftSlice'
 
 type SimTypeOption = {
   id: SimType
   titleKey: string
   descriptionKey: string
-  price: number
-  icon: IconName
+  iconSelected: string
+  iconMuted: string
 }
 
 const OPTIONS: SimTypeOption[] = [
@@ -17,15 +19,15 @@ const OPTIONS: SimTypeOption[] = [
     id: 'physical',
     titleKey: 'sim.type.physicalTitle',
     descriptionKey: 'sim.type.physicalDescription',
-    price: 35000,
-    icon: 'package',
+    iconSelected: simCardPrimary,
+    iconMuted: simCardMuted,
   },
   {
     id: 'esim',
     titleKey: 'sim.type.esimTitle',
     descriptionKey: 'sim.type.esimDescription',
-    price: 20000,
-    icon: 'sim',
+    iconSelected: esimPrimary,
+    iconMuted: esimMuted,
   },
 ]
 
@@ -38,7 +40,7 @@ export function SimTypeSelector({ value, onChange }: SimTypeSelectorProps) {
   const { t } = useTranslation()
 
   return (
-    <div role="radiogroup" aria-label={t('sim.type.aria')} className="grid gap-3 sm:grid-cols-2">
+    <div role="radiogroup" aria-label={t('sim.type.aria')} className="grid gap-5 md:grid-cols-2 lg:gap-6">
       {OPTIONS.map((option) => {
         const selected = value === option.id
         return (
@@ -49,29 +51,38 @@ export function SimTypeSelector({ value, onChange }: SimTypeSelectorProps) {
             aria-checked={selected}
             onClick={() => onChange(option.id)}
             className={cn(
-              'flex flex-col items-start gap-2 rounded-2xl border-2 bg-white p-5 text-left transition-colors',
-              selected ? 'border-sky-700 bg-sky-50' : 'border-slate-200 hover:border-sky-300 hover:bg-slate-50',
+              'flex min-h-[210px] flex-col justify-between rounded-[24px] border-2 bg-white p-6 text-left transition-colors lg:p-7',
+              selected ? 'border-[#b70011]' : 'border-[#E6BDB8] hover:border-[#b70011]/60',
             )}
           >
-            <span className="flex w-full items-center justify-between">
-              <span
-                className={cn(
-                  'grid size-11 place-items-center rounded-xl',
-                  selected ? 'bg-sky-700 text-white' : 'bg-slate-100 text-slate-600',
-                )}
-              >
-                <Icon name={option.icon} className="size-5" />
-              </span>
-              {selected && (
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-sky-800">
-                  <Icon name="check" className="size-4" />
-                  {t('sim.type.selected')}
+            <span className="block">
+              <span className="mb-5 flex items-start justify-between gap-4">
+                <span
+                  className={cn(
+                    'grid h-14 w-14 shrink-0 place-items-center rounded-full',
+                    selected ? 'bg-[#FDE8E6]' : 'bg-[#F1F2F8]',
+                  )}
+                >
+                  <img
+                    src={selected ? option.iconSelected : option.iconMuted}
+                    alt=""
+                    aria-hidden="true"
+                    className="h-7 w-7"
+                  />
                 </span>
-              )}
+                {selected && (
+                  <span className="inline-flex items-center rounded-full bg-[#00665e] px-3 py-1 text-xs leading-4 font-semibold text-white lg:text-sm lg:leading-5">
+                    {t('sim.type.selected')}
+                  </span>
+                )}
+              </span>
+              <span className="block text-xl leading-7 font-bold tracking-tight text-[#141b2b] lg:text-[22px] lg:leading-8">
+                {t(option.titleKey)}
+              </span>
+              <span className="mt-1.5 block text-sm leading-5 text-[#5c403c] lg:text-base lg:leading-6">
+                {t(option.descriptionKey)}
+              </span>
             </span>
-            <span className="text-base font-bold text-slate-900">{t(option.titleKey)}</span>
-            <span className="text-sm text-slate-600">{t(option.descriptionKey)}</span>
-            <span className="mt-auto pt-2 text-sm font-semibold text-sky-800">{formatRupiah(option.price)}</span>
           </button>
         )
       })}

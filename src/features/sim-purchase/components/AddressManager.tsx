@@ -1,9 +1,7 @@
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslation } from 'react-i18next'
-import { Button } from '@/components/atoms/Button'
-import { Input } from '@/components/atoms/Input'
-import { FormField } from '@/components/molecules/FormField'
+import { cn } from '@/utils/cn'
 import { addressSchema, type AddressFormValues } from '../schemas/simSchema'
 import type { ShippingAddress, SimType } from '../slices/orderDraftSlice'
 
@@ -12,6 +10,9 @@ type AddressManagerProps = {
   simType: SimType | null
   onSave: (address: ShippingAddress) => void
 }
+
+const FIELD_CLASS =
+  'min-h-12 w-full rounded-xl border bg-white px-3.5 text-sm leading-5 text-[#141b2b] outline-none transition-colors placeholder:text-[#8a6d68] focus:border-[#b70011] focus:ring-2 focus:ring-[#FFDAD6]'
 
 export function AddressManager({ initial, simType, onSave }: AddressManagerProps) {
   const { t } = useTranslation()
@@ -28,62 +29,100 @@ export function AddressManager({ initial, simType, onSave }: AddressManagerProps
 
   return (
     <form className="space-y-4" onSubmit={onSubmit} noValidate>
-      <p className="rounded-xl bg-slate-50 px-3 py-2 text-xs text-slate-600">
+      <p className="rounded-2xl border border-[#E6BDB8]/50 bg-[#FFF9F8] px-4 py-3 text-sm leading-5 text-[#5c403c]">
         {simType === 'esim' ? t('sim.address.esimNote') : t('sim.address.physicalNote')}
       </p>
 
-      <FormField id="address-recipient" label={t('sim.address.recipientLabel')} error={errors.recipient?.message}>
-        <Input
+      <div>
+        <label htmlFor="address-recipient" className="block text-sm leading-5 font-medium text-[#141b2b]">
+          {t('sim.address.recipientLabel')}
+        </label>
+        <input
           id="address-recipient"
           autoComplete="name"
-          invalid={Boolean(errors.recipient)}
+          aria-invalid={Boolean(errors.recipient) || undefined}
           aria-describedby={errors.recipient ? 'address-recipient-error' : undefined}
+          className={cn(FIELD_CLASS, 'mt-1.5', errors.recipient ? 'border-[#b70011]' : 'border-[#E6BDB8]')}
           {...register('recipient')}
         />
-      </FormField>
+        {errors.recipient?.message && (
+          <p id="address-recipient-error" role="alert" className="mt-1 text-xs leading-4 font-medium text-[#b70011]">
+            {t(errors.recipient.message)}
+          </p>
+        )}
+      </div>
 
-      <FormField
-        id="address-line"
-        label={t('sim.address.lineLabel')}
-        error={errors.line?.message}
-        hint={t('sim.address.lineHint')}
-      >
-        <Input
+      <div>
+        <label htmlFor="address-line" className="block text-sm leading-5 font-medium text-[#141b2b]">
+          {t('sim.address.lineLabel')}
+        </label>
+        <input
           id="address-line"
           autoComplete="street-address"
-          invalid={Boolean(errors.line)}
+          aria-invalid={Boolean(errors.line) || undefined}
           aria-describedby={errors.line ? 'address-line-error' : 'address-line-hint'}
+          className={cn(FIELD_CLASS, 'mt-1.5', errors.line ? 'border-[#b70011]' : 'border-[#E6BDB8]')}
           {...register('line')}
         />
-      </FormField>
+        {errors.line?.message ? (
+          <p id="address-line-error" role="alert" className="mt-1 text-xs leading-4 font-medium text-[#b70011]">
+            {t(errors.line.message)}
+          </p>
+        ) : (
+          <p id="address-line-hint" className="mt-1 text-xs leading-4 text-[#5c403c]">
+            {t('sim.address.lineHint')}
+          </p>
+        )}
+      </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <FormField id="address-city" label={t('sim.address.cityLabel')} error={errors.city?.message}>
-          <Input
+        <div>
+          <label htmlFor="address-city" className="block text-sm leading-5 font-medium text-[#141b2b]">
+            {t('sim.address.cityLabel')}
+          </label>
+          <input
             id="address-city"
             autoComplete="address-level2"
-            invalid={Boolean(errors.city)}
+            aria-invalid={Boolean(errors.city) || undefined}
             aria-describedby={errors.city ? 'address-city-error' : undefined}
+            className={cn(FIELD_CLASS, 'mt-1.5', errors.city ? 'border-[#b70011]' : 'border-[#E6BDB8]')}
             {...register('city')}
           />
-        </FormField>
+          {errors.city?.message && (
+            <p id="address-city-error" role="alert" className="mt-1 text-xs leading-4 font-medium text-[#b70011]">
+              {t(errors.city.message)}
+            </p>
+          )}
+        </div>
 
-        <FormField id="address-postal" label={t('sim.address.postalLabel')} error={errors.postalCode?.message}>
-          <Input
+        <div>
+          <label htmlFor="address-postal" className="block text-sm leading-5 font-medium text-[#141b2b]">
+            {t('sim.address.postalLabel')}
+          </label>
+          <input
             id="address-postal"
             inputMode="numeric"
             autoComplete="postal-code"
             maxLength={5}
-            invalid={Boolean(errors.postalCode)}
+            aria-invalid={Boolean(errors.postalCode) || undefined}
             aria-describedby={errors.postalCode ? 'address-postal-error' : undefined}
+            className={cn(FIELD_CLASS, 'mt-1.5 tabular-nums', errors.postalCode ? 'border-[#b70011]' : 'border-[#E6BDB8]')}
             {...register('postalCode')}
           />
-        </FormField>
+          {errors.postalCode?.message && (
+            <p id="address-postal-error" role="alert" className="mt-1 text-xs leading-4 font-medium text-[#b70011]">
+              {t(errors.postalCode.message)}
+            </p>
+          )}
+        </div>
       </div>
 
-      <Button type="submit" variant="secondary">
+      <button
+        type="submit"
+        className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#b70011] px-6 text-sm leading-5 font-semibold text-white transition-colors hover:bg-[#dc2626]"
+      >
         {t('sim.address.save')}
-      </Button>
+      </button>
     </form>
   )
 }
